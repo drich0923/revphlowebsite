@@ -1,0 +1,51 @@
+// Approved website testimonials hosted in Wistia.
+export const USER_TESTIMONIALS = [
+  {
+    id: "wendi",
+    name: "Wendi Schneider",
+    role: "Closer · Budgetdog",
+    headline: "A better alternative to manual EODs.",
+    mediaId: "8hienqgx6j",
+    duration: 149,
+  },
+  {
+    id: "brody",
+    name: "Brody Galletti",
+    role: "Closer · Woobie.io",
+    headline: "More time for calls. Less time reporting.",
+    mediaId: "whutq0vdxm",
+    duration: 99,
+  },
+  {
+    id: "tristan",
+    name: "Tristan Steckler",
+    role: "Sales Manager",
+    headline: "Know where every rep stands.",
+    mediaId: "7zez3j14fu",
+    duration: 116,
+  },
+  {
+    id: "nate",
+    name: "Nate Price",
+    role: "VP of Sales",
+    headline: "Find the why behind the numbers.",
+    mediaId: "7fet4jli7p",
+    duration: 62,
+  },
+  {
+    id: "chris",
+    name: "Chris Martin",
+    role: "Sales Manager",
+    headline: "See what changed, then focus the team.",
+    mediaId: "3sdqoz7lo1",
+    duration: 85,
+  },
+  {
+    id: "zackarias",
+    name: "Zackarias Castle",
+    role: "Sales Manager",
+    headline: "See which lead sources explain performance.",
+    mediaId: "cfcdpokaix",
+    duration: 61,
+  },
+];

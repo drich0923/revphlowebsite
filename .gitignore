@@ -11,3 +11,6 @@ yarn-error.log*
 pnpm-debug.log*
 .vercel
 .env*
+
+# Local media used only while reviewing testimonial edits
+/public/testimonials-preview
