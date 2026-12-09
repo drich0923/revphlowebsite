@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="Sales Leaderboards: Outcome Metrics vs. Vanity Activity">
+  <title>Sales Leaderboards: Outcome Metrics vs. Vanity Activity</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D111A"/>
+      <stop offset="100%" stop-color="#131927"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3361FF"/>
+      <stop offset="100%" stop-color="#5B82FF"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#3361FF" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bg)"/>
+  <rect width="800" height="420" rx="16" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="799" height="419" rx="16" fill="none" stroke="#253047" stroke-width="1"/>
+  <rect x="32" y="28" width="128" height="24" rx="12" fill="#3361FF" fill-opacity="0.18" stroke="#3361FF" stroke-opacity="0.45"/>
+  <text x="96" y="44" text-anchor="middle" fill="#8EA8FF" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LEADERBOARDS</text>
+  <text x="32" y="82" fill="#F9FAFB" font-family="Inter, -apple-system, sans-serif" font-size="22" font-weight="700">Sales Leaderboards: Outcome Metrics vs. Vanity Activity</text>
+  <text x="32" y="106" fill="#9CA3AF" font-family="Inter, -apple-system, sans-serif" font-size="13">What high-ticket sales floors rank in real time to drive collected revenue instead of busywork.</text>
+  <rect x="32" y="134" width="352" height="242" rx="12" fill="#17141C" stroke="#4B2B35" stroke-width="1.5"/>
+  <rect x="48" y="150" width="110" height="22" rx="11" fill="#EF4444" fill-opacity="0.18"/>
+  <text x="103" y="165" text-anchor="middle" fill="#FCA5A5" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">AVOID RANKING</text>
+  <text x="48" y="198" fill="#F9FAFB" font-family="Inter, sans-serif" font-size="16" font-weight="700">Vanity Leaderboards (Backfire)</text>
+  <circle cx="56" cy="224" r="4" fill="#EF4444"/>
+  <text x="70" y="228" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12.5">Total dials or call volume without quality</text>
+  <circle cx="56" cy="258" r="4" fill="#EF4444"/>
+  <text x="70" y="262" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12.5">Self-reported EOD closes from Google Forms</text>
+  <circle cx="56" cy="292" r="4" fill="#EF4444"/>
+  <text x="70" y="296" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12.5">CRM &#x27;Closed Won&#x27; before card clears Stripe</text>
+  <circle cx="56" cy="326" r="4" fill="#EF4444"/>
+  <text x="70" y="330" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12.5">Stale once-a-day Google Sheet screenshots</text>
+  <rect x="416" y="134" width="352" height="242" rx="12" fill="#131E38" stroke="#3361FF" stroke-width="1.5"/>
+  <rect x="432" y="150" width="122" height="22" rx="11" fill="#10B981" fill-opacity="0.18"/>
+  <text x="493" y="165" text-anchor="middle" fill="#6EE7B7" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">RANK OUTCOMES</text>
+  <text x="432" y="198" fill="#F9FAFB" font-family="Inter, sans-serif" font-size="16" font-weight="700">RevPhlo Live Leaderboards</text>
+  <circle cx="440" cy="224" r="4" fill="#10B981"/>
+  <text x="454" y="228" fill="#F3F4F6" font-family="Inter, sans-serif" font-size="12.5">Verified cash collected from Stripe &amp; Whop</text>
+  <circle cx="440" cy="258" r="4" fill="#10B981"/>
+  <text x="454" y="262" fill="#F3F4F6" font-family="Inter, sans-serif" font-size="12.5">True close rate (paid deals / held calls)</text>
+  <circle cx="440" cy="292" r="4" fill="#10B981"/>
+  <text x="454" y="296" fill="#F3F4F6" font-family="Inter, sans-serif" font-size="12.5">Cash per show &amp; blended show rate by setter</text>
+  <circle cx="440" cy="326" r="4" fill="#10B981"/>
+  <text x="454" y="330" fill="#F3F4F6" font-family="Inter, sans-serif" font-size="12.5">Live rep portal with shareable Slack wins</text>
+  <text x="768" y="398" text-anchor="end" fill="#6B7280" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600">revphlo.com</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="True Close Rate vs. Inflated CRM Close Rate">
+  <title>True Close Rate vs. Inflated CRM Close Rate</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D111A"/>
+      <stop offset="100%" stop-color="#131927"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3361FF"/>
+      <stop offset="100%" stop-color="#5B82FF"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#3361FF" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bg)"/>
+  <rect width="800" height="420" rx="16" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="799" height="419" rx="16" fill="none" stroke="#253047" stroke-width="1"/>
+  <rect x="32" y="28" width="128" height="24" rx="12" fill="#3361FF" fill-opacity="0.18" stroke="#3361FF" stroke-opacity="0.45"/>
+  <text x="96" y="44" text-anchor="middle" fill="#8EA8FF" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">SALES METRICS</text>
+  <text x="32" y="82" fill="#F9FAFB" font-family="Inter, -apple-system, sans-serif" font-size="22" font-weight="700">True Close Rate vs. Inflated CRM Close Rate</text>
+  <text x="32" y="106" fill="#9CA3AF" font-family="Inter, -apple-system, sans-serif" font-size="13">Why no-shows and uncollected CRM stages distort closer performance — and the verified formula.</text>
+  <rect x="32" y="138" width="232" height="186" rx="12" fill="#141C2E" stroke="#263350" stroke-width="1.5"/>
+  <text x="50" y="166" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6">SHOW RATE</text>
+  <text x="50" y="210" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="32" font-weight="800">80.0%</text>
+  <rect x="50" y="224" width="110" height="22" rx="6" fill="#60A5FA" fill-opacity="0.18"/>
+  <text x="58" y="239" fill="#60A5FA" font-family="Inter, sans-serif" font-size="11" font-weight="700">80 / 100 booked</text>
+  <text x="50" y="274" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12">Tracks held calls vs.</text>
+  <text x="50" y="294" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">reschedules &amp; no-shows</text>
+  <rect x="284" y="138" width="232" height="186" rx="12" fill="#141C2E" stroke="#263350" stroke-width="1.5"/>
+  <text x="302" y="166" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6">TRUE CLOSE RATE</text>
+  <text x="302" y="210" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="32" font-weight="800">31.3%</text>
+  <rect x="302" y="224" width="110" height="22" rx="6" fill="#34D399" fill-opacity="0.18"/>
+  <text x="310" y="239" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="700">25 paid / 80 held</text>
+  <text x="302" y="274" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12">Verified payments only,</text>
+  <text x="302" y="294" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">no-shows excluded</text>
+  <rect x="536" y="138" width="232" height="186" rx="12" fill="#141C2E" stroke="#263350" stroke-width="1.5"/>
+  <text x="554" y="166" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6">CRM STAGE ILLUSION</text>
+  <text x="554" y="210" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="32" font-weight="800">38.8%</text>
+  <rect x="554" y="224" width="110" height="22" rx="6" fill="#F87171" fill-opacity="0.18"/>
+  <text x="562" y="239" fill="#F87171" font-family="Inter, sans-serif" font-size="11" font-weight="700">31 marked won</text>
+  <text x="554" y="274" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12">Includes 6 failed cards</text>
+  <text x="554" y="294" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">&amp; unpaid deposits</text>
+  <rect x="32" y="342" width="736" height="40" rx="10" fill="#3361FF" fill-opacity="0.14" stroke="#3361FF" stroke-opacity="0.4"/>
+  <text x="48" y="367" fill="#BFDBFE" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">RevPhlo Formula: Close Rate = Confirmed Payments (Stripe/Whop) / Verified Held Calls (Fathom/Zoom).</text>
+  <text x="768" y="398" text-anchor="end" fill="#6B7280" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600">revphlo.com</text>
+</svg>

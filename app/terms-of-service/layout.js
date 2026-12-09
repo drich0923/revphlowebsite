@@ -5,6 +5,7 @@ export const metadata = pageMeta({
   description:
     "Terms governing your use of the RevPhlo sales analytics platform, including subscriptions, data ownership, integrations, and acceptable use.",
   path: "/terms-of-service",
+  noindexFollow: true,
 });
 
 export default function Layout({ children }) {

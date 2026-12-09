@@ -11,10 +11,83 @@ export const DEFAULT_DESCRIPTION =
 export const ORGANIZATION_DESCRIPTION =
   "RevPhlo is post booking sales intelligence for high ticket sales teams, with call notes, revenue attribution, leaderboards, and payment matching.";
 
+export const AUTHOR_DYLAN = {
+  "@type": "Person",
+  "@id": `${SITE_URL}/about#dylan-rich`,
+  name: "Dylan Rich",
+  jobTitle: "Co-Founder & CEO",
+  url: `${SITE_URL}/about`,
+  sameAs: [
+    "https://www.linkedin.com/in/dylanrich1/",
+    "https://www.systemizedsales.com/about#dylan-rich",
+  ],
+};
+
+export const SOFTWARE_APPLICATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${SITE_URL}/#software`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: DEFAULT_DESCRIPTION,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  featureList: [
+    "AI post-call notes from Fathom and Zoom recordings",
+    "Call-to-cash revenue attribution by source, funnel, setter, and closer",
+    "Live closer and setter leaderboards and rep portals",
+    "Automated Stripe, ThriveCart, and Whop payment matching",
+    "AI sales call coaching and scorecard QA",
+    "GoHighLevel, HubSpot, Zoom, Stripe, Fathom, Zapier, Slack, and Whop integrations",
+  ],
+  screenshot: SOCIAL_IMAGE_URL,
+};
+
 export function pageUrl(path = "/") {
   if (!path || path === "/") return SITE_URL;
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return `${SITE_URL}${normalized}`;
+}
+
+export function breadcrumbSchema(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: pageUrl(item.path),
+    })),
+  };
+}
+
+export function articleSchema({ title, description, path, datePublished = "2026-09-30", dateModified = "2026-12-09", image }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished,
+    dateModified,
+    author: AUTHOR_DYLAN,
+    publisher: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: pageUrl("/logo.png"),
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl(path),
+    },
+    image: image ? pageUrl(image) : pageUrl("/og-image.png"),
+  };
 }
 
 const noindexRobots = {
@@ -27,13 +100,28 @@ const noindexRobots = {
   },
 };
 
-export function pageMeta({ title, description, path, noindex = false, openGraph = {} }) {
+const noindexFollowRobots = {
+  index: false,
+  follow: true,
+  googleBot: {
+    index: false,
+    follow: true,
+  },
+};
+
+export function pageMeta({ title, description, path, noindex = false, noindexFollow = false, openGraph = {} }) {
   const url = pageUrl(path);
+  const robotsConfig = noindexFollow
+    ? { robots: noindexFollowRobots }
+    : noindex
+    ? { robots: noindexRobots }
+    : {};
+
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    ...(noindex ? { robots: noindexRobots } : {}),
+    ...robotsConfig,
     openGraph: {
       title,
       description,
@@ -104,21 +192,6 @@ export const POST_META = {
     title: "Sales Leaderboards Beyond Vanity Metrics | RevPhlo",
     description:
       "Most sales leaderboards track the wrong things. How to rank close rate, cash collected, and show rate instead of call volume.",
-  },
-  "revphlo-vs-spreadsheets": {
-    title: "RevPhlo vs Spreadsheets for Sales Teams | RevPhlo",
-    description:
-      "Spreadsheets were not built to run a sales operation. A comparison of managing a high ticket team in Google Sheets and in RevPhlo.",
-  },
-  "revphlo-vs-hubspot-reporting": {
-    title: "RevPhlo vs HubSpot Reporting | RevPhlo",
-    description:
-      "HubSpot is a strong CRM. Its reporting was not built for high ticket closers on GoHighLevel, Fathom, and Stripe. How RevPhlo fills that gap.",
-  },
-  "revphlo-vs-databox-reporting": {
-    title: "RevPhlo vs Databox for Sales Teams | RevPhlo",
-    description:
-      "Databox visualizes data from many sources. It does not write AI call notes, match Stripe payments, or run sales leaderboards. Here is the difference.",
   },
   "how-to-track-revenue-by-closer": {
     title: "How to Track Revenue by Closer | RevPhlo",

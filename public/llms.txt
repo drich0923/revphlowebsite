@@ -1,0 +1,51 @@
+# RevPhlo
+
+> RevPhlo is post-booking sales intelligence and revenue attribution software built for high-ticket sales teams. It connects directly to GoHighLevel, HubSpot, Fathom, Zoom, Stripe, ThriveCart, Whop, and Slack to deliver AI post-call notes, call-to-cash revenue attribution, live closer leaderboards, and automated payment matching without manual spreadsheets or EOD reports.
+
+## Key Facts
+- Product: RevPhlo (Post-Booking Sales Intelligence)
+- Website: https://www.revphlo.com
+- Founders: Dylan Rich (Co-Founder & CEO), Jake Tacher (Co-Founder), Ben Crabb (Co-Founder & Head of Product)
+- Sister Company: Systemized Sales (https://www.systemizedsales.com)
+- Target Audience: High-ticket sales teams ($3K+ offers, 3+ closers, setter-closer pipelines, coaching, consulting, agencies, education, and B2B services)
+- Core Integrations: GoHighLevel, HubSpot, Fathom, Zoom, Stripe, ThriveCart, Whop, Zapier, Slack
+- Support: support@revphlo.com
+
+## Core Pages
+- Homepage: https://www.revphlo.com/
+- Interactive Product Demo: https://www.revphlo.com/demo
+- About RevPhlo: https://www.revphlo.com/about
+- Comparisons Hub: https://www.revphlo.com/compare
+- Integrations Hub: https://www.revphlo.com/integrations
+- Blog & Insights: https://www.revphlo.com/blog
+
+## Product Features
+- AI Post-Call Notes: https://www.revphlo.com/features/ai-call-notes
+- Revenue Attribution: https://www.revphlo.com/features/revenue-attribution
+- Stripe Payment Matching: https://www.revphlo.com/features/stripe-payment-matching
+- Live Sales Leaderboards: https://www.revphlo.com/features/sales-leaderboards
+- AI Sales Call Coaching: https://www.revphlo.com/features/ai-call-coaching
+
+## Integrations
+- GoHighLevel Integration: https://www.revphlo.com/integrations/gohighlevel
+- Fathom Integration: https://www.revphlo.com/integrations/fathom
+- Stripe Integration: https://www.revphlo.com/integrations/stripe
+- HubSpot Integration: https://www.revphlo.com/integrations/hubspot
+- Zoom Integration: https://www.revphlo.com/integrations/zoom
+- Whop Integration: https://www.revphlo.com/integrations/whop
+
+## Comparisons
+- RevPhlo vs GoHighLevel Reporting: https://www.revphlo.com/compare/revphlo-vs-gohighlevel-reporting
+- RevPhlo vs HubSpot Reporting: https://www.revphlo.com/compare/revphlo-vs-hubspot-reporting
+- RevPhlo vs Databox: https://www.revphlo.com/compare/revphlo-vs-databox
+- RevPhlo vs Spreadsheets: https://www.revphlo.com/compare/revphlo-vs-spreadsheets
+- RevPhlo vs Hyros: https://www.revphlo.com/compare/revphlo-vs-hyros
+- RevPhlo vs Cometly: https://www.revphlo.com/compare/revphlo-vs-cometly
+
+## High-Signal Guides
+- Close Rate Tracking Software: https://www.revphlo.com/blog/close-rate-tracking-software
+- Fathom Sales Call Notes to GoHighLevel: https://www.revphlo.com/blog/fathom-call-notes-to-gohighlevel
+- Stripe Payment Attribution to Sales Reps: https://www.revphlo.com/blog/stripe-payment-attribution-to-sales-rep
+- Sales Leaderboard for Closers: https://www.revphlo.com/blog/sales-leaderboard-for-closers
+- Best Revenue Attribution Tools for High-Ticket Sales: https://www.revphlo.com/blog/best-revenue-attribution-software-high-ticket-sales
+- Best Sales Reporting Tools for High-Ticket Teams: https://www.revphlo.com/blog/best-sales-reporting-tools-high-ticket-teams

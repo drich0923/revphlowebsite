@@ -1,10 +1,20 @@
+import Link from "next/link";
 import { IntegrationMark } from "./IntegrationLogos";
 
-const NAMES = ["GoHighLevel", "Zoom", "Stripe", "Fathom", "Zapier", "Slack", "HubSpot", "Whop"];
+const INTEGRATIONS = [
+  { name: "GoHighLevel", href: "/integrations/gohighlevel" },
+  { name: "Zoom", href: "/integrations/zoom" },
+  { name: "Stripe", href: "/integrations/stripe" },
+  { name: "Fathom", href: "/integrations/fathom" },
+  { name: "Zapier", href: "/integrations" },
+  { name: "Slack", href: "/integrations" },
+  { name: "HubSpot", href: "/integrations/hubspot" },
+  { name: "Whop", href: "/integrations/whop" },
+];
 
 export default function Integrations() {
   return (
-    <section className="integrations">
+    <section className="integrations" id="integrations">
       <div className="container">
         <div className="protocol" data-reveal>
           <span className="protocol__index">04</span>
@@ -15,12 +25,15 @@ export default function Integrations() {
           Plugs into your existing stack
         </h2>
         <div className="lattice" data-reveal>
-          {NAMES.map((name) => (
-            <div key={name} className="lattice__cell">
-              <IntegrationMark name={name} className="lattice__glyph" />
-              <span className="lattice__name">{name}</span>
-            </div>
+          {INTEGRATIONS.map((item) => (
+            <Link key={item.name} href={item.href} className="lattice__cell">
+              <IntegrationMark name={item.name} className="lattice__glyph" />
+              <span className="lattice__name">{item.name}</span>
+            </Link>
           ))}
+        </div>
+        <div className="integrations__cta" data-reveal>
+          <Link href="/integrations">Explore all CRM, call recording, and payment integrations &rarr;</Link>
         </div>
       </div>
     </section>

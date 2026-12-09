@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { USER_TESTIMONIALS } from "./user-testimonials";
 import styles from "./UserTestimonials.module.css";
 
@@ -57,7 +58,14 @@ export default function UserTestimonials() {
                   setActiveId(item.id);
                 }}
               >
-                <img src={`/testimonials/${item.id}.jpg`} alt="" width="960" height="540" loading="lazy" />
+                <Image
+                  src={`/testimonials/${item.id}.jpg`}
+                  alt={`${item.name}, ${item.role} — RevPhlo customer video testimonial`}
+                  width={960}
+                  height={540}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  loading="lazy"
+                />
                 <span className={styles.play} aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="23" height="23"><path d="m9 5 11 7-11 7Z" fill="currentColor" /></svg>
                 </span>

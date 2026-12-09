@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="The Hidden Cost of No-Shows on High-Ticket Floors">
+  <title>The Hidden Cost of No-Shows on High-Ticket Floors</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D111A"/>
+      <stop offset="100%" stop-color="#131927"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3361FF"/>
+      <stop offset="100%" stop-color="#5B82FF"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#3361FF" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bg)"/>
+  <rect width="800" height="420" rx="16" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="799" height="419" rx="16" fill="none" stroke="#253047" stroke-width="1"/>
+  <rect x="32" y="28" width="128" height="24" rx="12" fill="#3361FF" fill-opacity="0.18" stroke="#3361FF" stroke-opacity="0.45"/>
+  <text x="96" y="44" text-anchor="middle" fill="#8EA8FF" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">REVENUE LEAK</text>
+  <text x="32" y="82" fill="#F9FAFB" font-family="Inter, -apple-system, sans-serif" font-size="22" font-weight="700">The Hidden Cost of No-Shows on High-Ticket Floors</text>
+  <text x="32" y="106" fill="#9CA3AF" font-family="Inter, -apple-system, sans-serif" font-size="13">Why untracked no-shows drain closer calendar capacity and mask setter lead quality issues.</text>
+  <rect x="32" y="138" width="232" height="186" rx="12" fill="#141C2E" stroke="#263350" stroke-width="1.5"/>
+  <text x="50" y="166" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6">CALENDAR DRAIN</text>
+  <text x="50" y="210" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="32" font-weight="800">22%</text>
+  <rect x="50" y="224" width="110" height="22" rx="6" fill="#F87171" fill-opacity="0.18"/>
+  <text x="58" y="239" fill="#F87171" font-family="Inter, sans-serif" font-size="11" font-weight="700">Avg no-show rate</text>
+  <text x="50" y="274" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12">Empty closer slots</text>
+  <text x="50" y="294" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">burn paid ad spend</text>
+  <rect x="284" y="138" width="232" height="186" rx="12" fill="#141C2E" stroke="#263350" stroke-width="1.5"/>
+  <text x="302" y="166" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6">METRIC DISTORTION</text>
+  <text x="302" y="210" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="32" font-weight="800">-7.4%</text>
+  <rect x="302" y="224" width="110" height="22" rx="6" fill="#FBBF24" fill-opacity="0.18"/>
+  <text x="310" y="239" fill="#FBBF24" font-family="Inter, sans-serif" font-size="11" font-weight="700">False close drop</text>
+  <text x="302" y="274" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12">Including no-shows</text>
+  <text x="302" y="294" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">penalizes closers</text>
+  <rect x="536" y="138" width="232" height="186" rx="12" fill="#141C2E" stroke="#263350" stroke-width="1.5"/>
+  <text x="554" y="166" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6">RECOVERY UPSIDE</text>
+  <text x="554" y="210" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="32" font-weight="800">+$38K</text>
+  <rect x="554" y="224" width="110" height="22" rx="6" fill="#34D399" fill-opacity="0.18"/>
+  <text x="562" y="239" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="700">Monthly lift / team</text>
+  <text x="554" y="274" fill="#D1D5DB" font-family="Inter, sans-serif" font-size="12">Live no-show alerts</text>
+  <text x="554" y="294" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="12">+ setter tracking</text>
+  <rect x="32" y="342" width="736" height="40" rx="10" fill="#3361FF" fill-opacity="0.14" stroke="#3361FF" stroke-opacity="0.4"/>
+  <text x="48" y="367" fill="#BFDBFE" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">RevPhlo separates show rate from close rate so you fix setter/funnel leaks without misjudging closers.</text>
+  <text x="768" y="398" text-anchor="end" fill="#6B7280" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600">revphlo.com</text>
+</svg>
