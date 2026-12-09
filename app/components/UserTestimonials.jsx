@@ -73,6 +73,11 @@ export default function UserTestimonials() {
               </button>
               <div className={styles.body}>
                 <h3>{item.headline}</h3>
+                {item.quote && (
+                  <p style={{ fontSize: 13.5, lineHeight: 1.55, color: "#4B5563", margin: "6px 0 10px" }}>
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                )}
                 <p className={styles.name}>{item.name}<span>{item.role}</span></p>
               </div>
             </article>

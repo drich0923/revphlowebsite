@@ -8,8 +8,9 @@ const LINKS = [
   { label: "Features", href: "/#features" },
   { label: "Integrations", href: "/integrations" },
   { label: "Compare", href: "/compare" },
+  { label: "Tools", href: "/tools" },
+  { label: "Benchmarks", href: "/research/high-ticket-sales-benchmarks" },
   { label: "Blog", href: "/blog" },
-  { label: "See it in action", href: "/demo" },
 ];
 
 export default function Nav() {

@@ -34,12 +34,12 @@ export const SOFTWARE_APPLICATION_SCHEMA = {
   operatingSystem: "Web",
   publisher: { "@id": `${SITE_URL}/#organization` },
   featureList: [
-    "AI post-call notes from Fathom and Zoom recordings",
-    "Call-to-cash revenue attribution by source, funnel, setter, and closer",
+    "AI post-call notes from Fathom, Zoom, Google Meet, HubSpot, and Aloware recordings",
+    "Call-to-cash revenue attribution by source, funnel, calendar, setter, and closer",
     "Live closer and setter leaderboards and rep portals",
-    "Automated Stripe, ThriveCart, and Whop payment matching",
+    "Automated Stripe, Whop, Fanbasis, ThriveCart, and Zapier payment matching",
     "AI sales call coaching and scorecard QA",
-    "GoHighLevel, HubSpot, Zoom, Stripe, Fathom, Zapier, Slack, and Whop integrations",
+    "GoHighLevel, HubSpot, Close CRM, Zoom, Google Meet, Google Calendar, Fathom, Stripe, Whop, Fanbasis, ThriveCart, Typeform, Slack, and Zapier integrations",
   ],
   screenshot: SOCIAL_IMAGE_URL,
 };

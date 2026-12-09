@@ -23,6 +23,18 @@ const COMPARISONS = [
     desc: "Why HubSpot marketing attribution and pipeline reports still leave setter-closer cash gaps — and how RevPhlo connects via OAuth.",
   },
   {
+    slug: "revphlo-vs-close-crm-reporting",
+    tag: "CRM Layer",
+    title: "RevPhlo vs Close CRM Reporting",
+    desc: "What Close CRM handles well for outbound calling, where native Close reporting stops, and how RevPhlo adds AI call notes and cash attribution.",
+  },
+  {
+    slug: "revphlo-vs-gong",
+    tag: "Revenue Intelligence",
+    title: "RevPhlo vs Gong",
+    desc: "Enterprise Salesforce conversation intelligence vs. purpose-built high-ticket revenue intelligence across GHL, HubSpot, Close, Stripe, and Whop.",
+  },
+  {
     slug: "revphlo-vs-hyros",
     tag: "Attribution",
     title: "RevPhlo vs Hyros",
@@ -39,6 +51,12 @@ const COMPARISONS = [
     tag: "Attribution",
     title: "RevPhlo vs Cometly",
     desc: "Paid media attribution for media buyers vs. call-to-cash closer performance, AI post-call notes, and live sales leaderboards.",
+  },
+  {
+    slug: "cometly-pricing",
+    tag: "Pricing Guide",
+    title: "Cometly Pricing Breakdown (2026)",
+    desc: "How Cometly ad-spend pricing scales, where marketing attribution stops, and how RevPhlo covers the post-booking sales floor.",
   },
   {
     slug: "revphlo-vs-databox",

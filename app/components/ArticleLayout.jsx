@@ -93,11 +93,14 @@ export function SubpageNav() {
           <Link href="/compare" style={{ fontSize: 14, fontWeight: 500, color: T.text2, textDecoration: "none" }}>
             Compare
           </Link>
+          <Link href="/tools" style={{ fontSize: 14, fontWeight: 500, color: T.text2, textDecoration: "none" }}>
+            Tools
+          </Link>
+          <Link href="/research/high-ticket-sales-benchmarks" style={{ fontSize: 14, fontWeight: 500, color: T.text2, textDecoration: "none" }}>
+            Benchmarks
+          </Link>
           <Link href="/blog" style={{ fontSize: 14, fontWeight: 500, color: T.text2, textDecoration: "none" }}>
             Blog
-          </Link>
-          <Link href="/about" style={{ fontSize: 14, fontWeight: 500, color: T.text2, textDecoration: "none" }}>
-            About
           </Link>
           <Link
             href="/demo"
@@ -150,12 +153,12 @@ export function SubpageFooter() {
               Integrations
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 13.5 }}>
-              <Link href="/integrations" style={{ color: T.text2, textDecoration: "none" }}>All Integrations</Link>
+              <Link href="/integrations" style={{ color: T.text2, textDecoration: "none" }}>All 13 Integrations</Link>
               <Link href="/integrations/gohighlevel" style={{ color: T.text2, textDecoration: "none" }}>GoHighLevel</Link>
-              <Link href="/integrations/fathom" style={{ color: T.text2, textDecoration: "none" }}>Fathom</Link>
-              <Link href="/integrations/stripe" style={{ color: T.text2, textDecoration: "none" }}>Stripe</Link>
               <Link href="/integrations/hubspot" style={{ color: T.text2, textDecoration: "none" }}>HubSpot</Link>
-              <Link href="/integrations/whop" style={{ color: T.text2, textDecoration: "none" }}>Whop &amp; Zoom</Link>
+              <Link href="/integrations/close" style={{ color: T.text2, textDecoration: "none" }}>Close CRM</Link>
+              <Link href="/integrations/google-meet" style={{ color: T.text2, textDecoration: "none" }}>Google Meet &amp; Fathom</Link>
+              <Link href="/integrations/fanbasis" style={{ color: T.text2, textDecoration: "none" }}>Stripe, Whop &amp; Fanbasis</Link>
             </div>
           </div>
           <div>
@@ -163,9 +166,9 @@ export function SubpageFooter() {
               Compare &amp; Company
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 13.5 }}>
+              <Link href="/research/high-ticket-sales-benchmarks" style={{ color: T.text2, textDecoration: "none" }}>2026 Benchmark Report</Link>
+              <Link href="/tools" style={{ color: T.text2, textDecoration: "none" }}>Free Sales Calculators</Link>
               <Link href="/compare" style={{ color: T.text2, textDecoration: "none" }}>All Comparisons</Link>
-              <Link href="/compare/revphlo-vs-gohighlevel-reporting" style={{ color: T.text2, textDecoration: "none" }}>RevPhlo vs GoHighLevel</Link>
-              <Link href="/compare/revphlo-vs-hyros" style={{ color: T.text2, textDecoration: "none" }}>RevPhlo vs Hyros</Link>
               <Link href="/blog" style={{ color: T.text2, textDecoration: "none" }}>Blog &amp; Guides</Link>
               <Link href="/about" style={{ color: T.text2, textDecoration: "none" }}>About RevPhlo</Link>
               <Link href="/demo" style={{ color: T.text2, textDecoration: "none" }}>Interactive Demo</Link>

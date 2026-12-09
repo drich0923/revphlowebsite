@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#0D111A" rx="14"/>
+  <text x="40" y="48" fill="#93C5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">REVPHLO 2026 BENCHMARK STUDY · 6,398 TRANSCRIPTS &amp; 24,618 AUDIT FLAGS</text>
+  <text x="40" y="80" fill="#FFFFFF" font-family="Georgia, serif" font-size="23" font-weight="700">What Buyers Raise on Calls vs. Where Closers Break Down</text>
+
+  <!-- Left column: Buyer Objections -->
+  <text x="40" y="118" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="12" font-weight="700">BUYER TOPICS (n = 6,398 TRANSCRIPTS)</text>
+
+  <text x="40" y="150" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">Money / Financing / Split-Pay</text>
+  <rect x="40" y="158" width="330" height="14" rx="4" fill="#1F2937"/>
+  <rect x="40" y="158" width="253" height="14" rx="4" fill="#3361FF"/>
+  <text x="302" y="170" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">76.7%</text>
+
+  <text x="40" y="202" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">Spouse / Business Partner</text>
+  <rect x="40" y="210" width="330" height="14" rx="4" fill="#1F2937"/>
+  <rect x="40" y="210" width="173" height="14" rx="4" fill="#3361FF"/>
+  <text x="222" y="222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">52.4%</text>
+
+  <text x="40" y="254" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">Follow-Up / Second Call</text>
+  <rect x="40" y="262" width="330" height="14" rx="4" fill="#1F2937"/>
+  <rect x="40" y="262" width="158" height="14" rx="4" fill="#3361FF"/>
+  <text x="208" y="274" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">48.0%</text>
+
+  <text x="40" y="306" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">Trust / Burned Before</text>
+  <rect x="40" y="314" width="330" height="14" rx="4" fill="#1F2937"/>
+  <rect x="40" y="314" width="73" height="14" rx="4" fill="#60A5FA"/>
+  <text x="122" y="326" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">22.1%</text>
+
+  <text x="40" y="358" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">Timing / Think About It</text>
+  <rect x="40" y="366" width="330" height="14" rx="4" fill="#1F2937"/>
+  <rect x="40" y="366" width="71" height="14" rx="4" fill="#60A5FA"/>
+  <text x="120" y="378" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">21.6%</text>
+
+  <!-- Right column: Coaching Flags -->
+  <line x1="402" y1="108" x2="402" y2="390" stroke="#1F2937" stroke-width="1"/>
+  <text x="430" y="118" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12" font-weight="700">TOP CALL AUDIT FLAGS (14,161 CALLS)</text>
+
+  <text x="430" y="150" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">Weak Urgency</text>
+  <rect x="430" y="158" width="320" height="14" rx="4" fill="#1F2937"/>
+  <rect x="430" y="158" width="260" height="14" rx="4" fill="#F59E0B"/>
+  <text x="698" y="170" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">5,080</text>
+
+  <text x="430" y="202" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">Booking / Show Risk</text>
+  <rect x="430" y="210" width="320" height="14" rx="4" fill="#1F2937"/>
+  <rect x="430" y="210" width="248" height="14" rx="4" fill="#F59E0B"/>
+  <text x="686" y="222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4,839</text>
+
+  <text x="430" y="254" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">No Clear Next Step (High)</text>
+  <rect x="430" y="262" width="320" height="14" rx="4" fill="#1F2937"/>
+  <rect x="430" y="262" width="232" height="14" rx="4" fill="#EF4444"/>
+  <text x="670" y="274" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4,537</text>
+
+  <text x="430" y="306" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">Weak Opener</text>
+  <rect x="430" y="314" width="320" height="14" rx="4" fill="#1F2937"/>
+  <rect x="430" y="314" width="196" height="14" rx="4" fill="#F59E0B"/>
+  <text x="634" y="326" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3,823</text>
+
+  <text x="430" y="358" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="13">Shallow Discovery (High)</text>
+  <rect x="430" y="366" width="320" height="14" rx="4" fill="#1F2937"/>
+  <rect x="430" y="366" width="190" height="14" rx="4" fill="#EF4444"/>
+  <text x="628" y="378" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3,720</text>
+</svg>

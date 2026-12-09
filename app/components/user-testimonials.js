@@ -1,10 +1,11 @@
-// Approved website testimonials hosted in Wistia.
+// Approved website testimonials hosted in Wistia with verified quotes from transcripts.
 export const USER_TESTIMONIALS = [
   {
     id: "wendi",
     name: "Wendi Schneider",
     role: "Closer · Budgetdog",
     headline: "A better alternative to manual EODs.",
+    quote: "The PCN takes all of one minute, maybe two minutes. Most of the time you're opening it up, making sure everything looks good, and pressing approve.",
     mediaId: "8hienqgx6j",
     duration: 149,
   },
@@ -13,6 +14,7 @@ export const USER_TESTIMONIALS = [
     name: "Brody Galletti",
     role: "Closer · Woobie.io",
     headline: "More time for calls. Less time reporting.",
+    quote: "Before, EODs would take 30 to 60 minutes after six to eight sales calls. We take 40-minute calls — that's another call, that's more revenue.",
     mediaId: "whutq0vdxm",
     duration: 99,
   },
@@ -21,6 +23,7 @@ export const USER_TESTIMONIALS = [
     name: "Tristan Steckler",
     role: "Sales Manager",
     headline: "Know where every rep stands.",
+    quote: "Before Friday leadership meetings, I can see exact objections, how reps handled them, and lead-quality shifts across webinar, DM set, and phone set.",
     mediaId: "7zez3j14fu",
     duration: 116,
   },
@@ -29,6 +32,7 @@ export const USER_TESTIMONIALS = [
     name: "Nate Price",
     role: "VP of Sales",
     headline: "Find the why behind the numbers.",
+    quote: "Used to spend 10 hours digging into Google Sheets to diagnose a stat. Now I jump straight to the transcripts and calendar source — I couldn't manage 12 accounts without it.",
     mediaId: "7fet4jli7p",
     duration: 62,
   },
@@ -37,6 +41,7 @@ export const USER_TESTIMONIALS = [
     name: "Chris Martin",
     role: "Sales Manager",
     headline: "See what changed, then focus the team.",
+    quote: "I used to spend five or six hours checking whether what reps reported was even close to what happened. Now week-over-week shifts jump right out at you.",
     mediaId: "3sdqoz7lo1",
     duration: 85,
   },
@@ -45,6 +50,7 @@ export const USER_TESTIMONIALS = [
     name: "Zackarias Castle",
     role: "Sales Manager",
     headline: "See which lead sources explain performance.",
+    quote: "An EOD is just a number. On RevPhlo I can see immediately when close rate shifted because 90% of calls moved to a different lead source.",
     mediaId: "cfcdpokaix",
     duration: 61,
   },

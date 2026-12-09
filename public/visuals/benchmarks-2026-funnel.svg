@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#0D111A" rx="14"/>
+  <text x="40" y="48" fill="#93C5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">REVPHLO 2026 BENCHMARK STUDY · ACTIVE HIGH-TICKET FLOORS</text>
+  <text x="40" y="80" fill="#FFFFFF" font-family="Georgia, serif" font-size="24" font-weight="700">Post-Booking Funnel Benchmarks (Median vs. Top Quartile)</text>
+
+  <!-- Row 1: Show Rate -->
+  <text x="40" y="135" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Show Rate</text>
+  <rect x="210" y="116" width="520" height="26" rx="6" fill="#1F2937"/>
+  <rect x="210" y="116" width="347" height="26" rx="6" fill="#1D4ED8" opacity="0.45"/>
+  <rect x="210" y="116" width="281" height="26" rx="6" fill="#3361FF"/>
+  <text x="502" y="134" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">54.1% med</text>
+  <text x="580" y="134" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">66.8% P75</text>
+
+  <!-- Row 2: Qualified Rate -->
+  <text x="40" y="185" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Qualified Rate</text>
+  <rect x="210" y="166" width="520" height="26" rx="6" fill="#1F2937"/>
+  <rect x="210" y="166" width="423" height="26" rx="6" fill="#1D4ED8" opacity="0.45"/>
+  <rect x="210" y="166" width="341" height="26" rx="6" fill="#3361FF"/>
+  <text x="560" y="184" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">65.6% med</text>
+  <text x="642" y="184" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">81.3% P75</text>
+
+  <!-- Row 3: True Close Rate -->
+  <text x="40" y="235" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="14" font-weight="600">True Close Rate</text>
+  <rect x="210" y="216" width="520" height="26" rx="6" fill="#1F2937"/>
+  <rect x="210" y="216" width="170" height="26" rx="6" fill="#059669" opacity="0.45"/>
+  <rect x="210" y="216" width="122" height="26" rx="6" fill="#10B981"/>
+  <text x="342" y="234" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">23.4% med</text>
+  <text x="424" y="234" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">32.7% P75</text>
+
+  <!-- Row 4: No-Show Rate -->
+  <text x="40" y="285" fill="#E5E7EB" font-family="system-ui, sans-serif" font-size="14" font-weight="600">No-Show Rate</text>
+  <rect x="210" y="266" width="520" height="26" rx="6" fill="#1F2937"/>
+  <rect x="210" y="266" width="137" height="26" rx="6" fill="#F59E0B"/>
+  <text x="357" y="284" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">26.3% median (17.6%–38.2% IQR)</text>
+
+  <!-- Bottom KPI summary cards -->
+  <rect x="40" y="326" width="225" height="66" rx="10" fill="#161C2C" stroke="#263147"/>
+  <text x="58" y="350" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">MEDIAN DEAL COLLECTED</text>
+  <text x="58" y="378" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" font-weight="700">$6,973</text>
+
+  <rect x="287" y="326" width="225" height="66" rx="10" fill="#161C2C" stroke="#263147"/>
+  <text x="305" y="350" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CASH PER HELD SHOW</text>
+  <text x="305" y="378" fill="#10B981" font-family="Georgia, serif" font-size="22" font-weight="700">$1,234 <tspan fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="12">($2,155 P75)</tspan></text>
+
+  <rect x="534" y="326" width="226" height="66" rx="10" fill="#161C2C" stroke="#263147"/>
+  <text x="552" y="350" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">INBOUND LEADS UNCALLED</text>
+  <text x="552" y="378" fill="#F59E0B" font-family="Georgia, serif" font-size="22" font-weight="700">41.0% <tspan fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="12">(n=32,395)</tspan></text>
+</svg>
