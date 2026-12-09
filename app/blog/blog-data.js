@@ -1,6 +1,8 @@
 import { postsAddedOn20261026 } from "./posts-20261026";
+import { postsAddedOn20261209 } from "./posts-20261209";
 
 export const posts = [
+  ...postsAddedOn20261209,
   ...postsAddedOn20261026,
   {
     slug: "eod-reports-killing-sales-performance",

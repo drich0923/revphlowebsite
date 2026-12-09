@@ -26,6 +26,7 @@ const COMPARE_SLUGS = [
   "revphlo-vs-databox",
   "revphlo-vs-spreadsheets",
   "revphlo-vs-hyros",
+  "hyros-pricing",
   "revphlo-vs-cometly",
 ];
 

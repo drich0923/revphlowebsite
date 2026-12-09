@@ -5,6 +5,26 @@ import { AUTHOR_DYLAN, SITE_URL, breadcrumbSchema, pageUrl } from "../../seo";
 import { EditorialFigure, SubpageFooter, SubpageNav, T } from "../../components/ArticleLayout";
 
 const POST_VISUALS = {
+  "high-ticket-crm-dashboard": {
+    src: "/visuals/closer-leaderboard-metrics.svg",
+    alt: "Sales performance CRM dashboard comparing native pipeline stages against RevPhlo verified cash collected, show rate, and true close rate",
+    caption: "A high-ticket CRM dashboard must tie held calls and cleared Stripe cash together by closer, setter, and lead source.",
+    moneyLinks: [
+      { href: "/features/sales-leaderboards", tag: "Feature", label: "Live Sales Performance Dashboard" },
+      { href: "/integrations/gohighlevel", tag: "Integration", label: "GoHighLevel Reporting Integration" },
+      { href: "/demo", tag: "Interactive Sandbox", label: "Explore the CRM Dashboard Live" },
+    ],
+  },
+  "b2b-sales-intelligence-platform-for-high-ticket-teams": {
+    src: "/visuals/call-to-cash-attribution.svg",
+    alt: "Revenue intelligence platform architecture connecting CRM leads, setter bookings, Fathom call recordings, AI notes, and Stripe cash collected",
+    caption: "Post-booking revenue intelligence connects every booked call, AI call summary, and cleared Stripe payment in one operating view.",
+    moneyLinks: [
+      { href: "/features/revenue-attribution", tag: "Feature", label: "Revenue Intelligence & Attribution" },
+      { href: "/features/ai-call-notes", tag: "Feature", label: "AI Post-Call Notes" },
+      { href: "/compare/hyros-pricing", tag: "Pricing Guide", label: "Hyros Pricing vs. RevPhlo" },
+    ],
+  },
   "close-rate-tracking-software": {
     src: "/visuals/close-rate-formula.svg",
     alt: "Diagram showing true close rate formula (confirmed payments divided by held calls) versus inflated CRM stage close rate",
