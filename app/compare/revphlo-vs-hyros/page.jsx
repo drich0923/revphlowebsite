@@ -44,9 +44,9 @@ export default function RevPhloVsHyros() {
   return (
     <ArticleLayout
       relatedLinks={[
+        { href: "/compare/hyros-pricing", tag: "Pricing Guide", label: "Hyros Pricing Breakdown (2026)" },
         { href: "/compare/revphlo-vs-cometly", tag: "Comparison", label: "RevPhlo vs Cometly Attribution" },
         { href: "/features/revenue-attribution", tag: "Feature", label: "Call-to-Cash Revenue Attribution" },
-        { href: "/blog/best-revenue-attribution-software-high-ticket-sales", tag: "Buyer Guide", label: "5 Best Revenue Attribution Tools" },
       ]}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />

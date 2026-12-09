@@ -29,6 +29,12 @@ const COMPARISONS = [
     desc: "Ad-click tracking and CAPI optimization vs. full post-booking sales intelligence, closer coaching, AI call notes, and payment matching.",
   },
   {
+    slug: "hyros-pricing",
+    tag: "Pricing Guide",
+    title: "Hyros Pricing Breakdown (2026)",
+    desc: "How Hyros revenue-tiered pricing scales for high-ticket call funnels, what post-booking gaps remain, and how RevPhlo compares.",
+  },
+  {
     slug: "revphlo-vs-cometly",
     tag: "Attribution",
     title: "RevPhlo vs Cometly",

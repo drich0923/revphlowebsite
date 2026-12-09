@@ -4,9 +4,9 @@ export const SITE_NAME = "RevPhlo";
 export const SOCIAL_IMAGE_URL = `${SITE_URL}/og-image.png?v=20260930`;
 export const SOCIAL_IMAGE_ALT = "RevPhlo post booking sales intelligence";
 
-export const DEFAULT_TITLE = "RevPhlo Post Booking Sales Intelligence";
+export const DEFAULT_TITLE = "RevPhlo | Revenue & Post-Booking Sales Intelligence Platform";
 export const DEFAULT_DESCRIPTION =
-  "Post booking sales intelligence for high ticket teams. AI call notes, revenue attribution, live leaderboards, and payment matching.";
+  "Revenue intelligence platform and sales performance dashboard for high-ticket teams. AI post-call notes, call-to-cash attribution, closer leaderboards, and Stripe payment matching.";
 
 export const ORGANIZATION_DESCRIPTION =
   "RevPhlo is post booking sales intelligence for high ticket sales teams, with call notes, revenue attribution, leaderboards, and payment matching.";
@@ -148,6 +148,16 @@ export function pageMeta({ title, description, path, noindex = false, noindexFol
 }
 
 export const POST_META = {
+  "high-ticket-crm-dashboard": {
+    title: "CRM & Sales Performance Dashboard for High-Ticket Teams",
+    description:
+      "Why native GoHighLevel and HubSpot CRM dashboards mislead founders, and the 7 sales performance dashboard metrics that tie booked calls to Stripe cash.",
+  },
+  "b2b-sales-intelligence-platform-for-high-ticket-teams": {
+    title: "B2B Sales & Revenue Intelligence Platform Guide | RevPhlo",
+    description:
+      "Contact databases vs. post-booking revenue intelligence platforms: how high-ticket B2B and coaching sales teams choose the right sales intelligence stack.",
+  },
   "close-rate-tracking-software": {
     title: "Close Rate Tracking Software for Sales Calls | RevPhlo",
     description:
