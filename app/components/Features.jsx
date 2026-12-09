@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "./Icons";
 import ExhibitPanel from "./ExhibitPanel";
 import {
@@ -23,6 +24,8 @@ const FEATURES = [
       "One-click link to full recording for coaching",
       "Replaces manual EODs entirely",
     ],
+    href: "/features/ai-call-notes",
+    linkLabel: "Explore AI post-call notes",
     before: <FormMockup />,
     after: <AiNotesVisual />,
     beforeSummary: "Example of a Google Form end-of-day report with validation errors and numbers that do not match Stripe.",
@@ -39,6 +42,8 @@ const FEATURES = [
       "See which setters book highest-converting leads",
       "Source mapping from GHL tags, fields, UTMs",
     ],
+    href: "/features/revenue-attribution",
+    linkLabel: "Explore revenue attribution",
     before: <AttributionSheet />,
     after: <AttributionVisual />,
     beforeSummary: "Example of a broken sales-tracking spreadsheet with formula errors and unknown lead sources.",
@@ -54,6 +59,8 @@ const FEATURES = [
       "Leaderboards by cash, closes, close rate",
       "Shareable wins — one-click to Slack or IG",
     ],
+    href: "/features/sales-leaderboards",
+    linkLabel: "Explore live sales leaderboards",
     before: <LeaderboardSheet />,
     after: <LeaderboardVisual />,
     beforeSummary: "Example of a broken end-of-day leaderboard spreadsheet with duplicate ranks and a note to recount.",
@@ -70,6 +77,8 @@ const FEATURES = [
       "Auto-syncs setter, closer, and source",
       "Commission tracking with custom splits",
     ],
+    href: "/features/stripe-payment-matching",
+    linkLabel: "Explore Stripe payment matching",
     before: <PaymentScrap />,
     after: <PaymentVisual />,
     beforeSummary: "Example of a handwritten note listing unmatched payments from unknown customers.",
@@ -111,6 +120,10 @@ export default function Features() {
                     </li>
                   ))}
                 </ul>
+                <Link href={f.href} className="feature__more">
+                  {f.linkLabel}
+                  <Icon name="arrow-right" size={14} />
+                </Link>
               </div>
               <div className="feature__visual" data-reveal>
                 <ExhibitPanel id={f.id} before={f.before} after={f.after} beforeSummary={f.beforeSummary} />

@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Icon } from "./Icons";
 
 const LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "How It Works", href: "#howitworks" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Features", href: "/#features" },
+  { label: "Integrations", href: "/integrations" },
+  { label: "Compare", href: "/compare" },
+  { label: "Blog", href: "/blog" },
   { label: "See it in action", href: "/demo" },
 ];
 
@@ -35,9 +37,6 @@ export default function Nav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Close the panel if the viewport grows past the mobile breakpoint
-  // (e.g. tablet rotation) — above 768px the burger is hidden and the
-  // open panel would otherwise be stuck with no visible dismiss control.
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
     const onChange = (e) => {
@@ -50,24 +49,24 @@ export default function Nav() {
   return (
     <header className={`nav ${solid || open ? "nav--solid" : ""}`}>
       <div className="container nav__inner">
-        <a href="/" className="nav__logo" aria-label="RevPhlo home">
+        <Link href="/" className="nav__logo" aria-label="RevPhlo home">
           <Image src="/logo.png" alt="RevPhlo" width={132} height={26} className="nav__logo-img" priority />
-        </a>
+        </Link>
         <nav aria-label="Main" className="nav__links">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="nav__link">
+            <Link key={l.href} href={l.href} className="nav__link">
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="nav__right">
           <a href="https://app.revphlo.com" className="btn btn--ghost btn--compact nav__login">
             Login
           </a>
-          <a href="#book" className="btn btn--primary btn--compact">
+          <Link href="/#book" className="btn btn--primary btn--compact">
             Find Your Data Leaks
             <Icon name="arrow-right" size={16} className="btn__arrow" />
-          </a>
+          </Link>
           <button
             ref={triggerRef}
             className="nav__burger"
@@ -80,12 +79,15 @@ export default function Nav() {
           </button>
         </div>
       </div>
-      <nav id="mobile-menu" aria-label="Main" className="nav__menu" hidden={!open}>
+      <nav id="mobile-menu" aria-label="Mobile" className="nav__menu" hidden={!open}>
         {LINKS.map((l) => (
-          <a key={l.href} href={l.href} className="nav__menu-link" onClick={() => setOpen(false)}>
+          <Link key={l.href} href={l.href} className="nav__menu-link" onClick={() => setOpen(false)}>
             {l.label}
-          </a>
+          </Link>
         ))}
+        <Link href="/about" className="nav__menu-link" onClick={() => setOpen(false)}>
+          About
+        </Link>
         <a href="https://app.revphlo.com" className="nav__menu-link" onClick={() => setOpen(false)}>
           Login
         </a>

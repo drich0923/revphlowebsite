@@ -1,6 +1,8 @@
 import "./globals.css";
+import Script from "next/script";
 import { Bricolage_Grotesque, Inter, IBM_Plex_Mono, Caveat, DM_Sans, DM_Serif_Display } from "next/font/google";
 import {
+  AUTHOR_DYLAN,
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
   ORGANIZATION_DESCRIPTION,
@@ -44,7 +46,7 @@ export const metadata = {
     "EOD report replacement",
     "sales coaching platform",
   ],
-  authors: [{ name: "RevPhlo" }],
+  authors: [{ name: "Dylan Rich", url: `${SITE_URL}/about` }],
   creator: "RevPhlo",
   publisher: "RevPhlo",
   formatDetection: {
@@ -86,40 +88,39 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    // Add your Google Search Console verification code here:
-    // google: "your-verification-code",
-  },
 };
 
-// JSON-LD Structured Data
+// Site-wide Organization + WebSite JSON-LD (SoftwareApplication is scoped to product pages)
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      name: SITE_NAME,
-      url: SITE_URL,
-      description: DEFAULT_DESCRIPTION,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      featureList: [
-        "AI post call notes from Fathom recordings",
-        "Revenue attribution by source, funnel, and closer",
-        "Live leaderboards and rep portals",
-        "Stripe payment matching",
-        "GoHighLevel, Zoom, Stripe, Fathom, Zapier, Slack, and Whop integrations",
-        "Sales analytics dashboard",
-      ],
-      screenshot: SOCIAL_IMAGE_URL,
-    },
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/logo.png`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.png`,
+      },
       description: ORGANIZATION_DESCRIPTION,
+      founder: [
+        AUTHOR_DYLAN,
+        {
+          "@type": "Person",
+          name: "Jake Tacher",
+          jobTitle: "Co-Founder",
+          sameAs: ["https://www.linkedin.com/in/jake-tacher/", "https://www.systemizedsales.com/about#jake-tacher"],
+        },
+        {
+          "@type": "Person",
+          name: "Ben Crabb",
+          jobTitle: "Co-Founder & Head of Product",
+        },
+      ],
+      sameAs: [
+        "https://www.systemizedsales.com",
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         email: "support@revphlo.com",
@@ -128,8 +129,10 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
       url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
 };
@@ -156,23 +159,25 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17985869159" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
+      </head>
+      <body>
+        {children}
+        {/* Non-blocking Google Ads tag */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-17985869159"
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-gtag" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'AW-17985869159');`,
-          }}
-        />
-        {/* FirstPromoter referral tracking. fprmain.js must run before fpr.js.
-            Leave both scripts blocking: this Next.js version hoists async
-            scripts to the top of <head>, ahead of in-place scripts. */}
-        <script src="/fprmain.js" />
-        <script src="https://cdn.firstpromoter.com/fpr.js" />
-      </head>
-      <body>{children}</body>
+gtag('config', 'AW-17985869159');`}
+        </Script>
+        {/* Non-blocking FirstPromoter tracking: guarantees init + click run before fpr.js loads */}
+        <Script id="firstpromoter-loader" strategy="afterInteractive">
+          {`(function(w,d){w.fpr=w.fpr||function(){w.fpr.q=w.fpr.q||[];w.fpr.q[arguments[0]=='set'?'unshift':'push'](arguments);};w.fpr("init",{cid:"or99bhsm"});w.fpr("click");if(!d.querySelector('script[src="https://cdn.firstpromoter.com/fpr.js"]')){var s=d.createElement("script");s.src="https://cdn.firstpromoter.com/fpr.js";s.async=true;d.body.appendChild(s);}})(window,document);`}
+        </Script>
+      </body>
     </html>
   );
 }

@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import DemoOptInForm from "./DemoOptInForm";
 import styles from "./demo.module.css";
-import { pageMeta } from "../seo";
+import { breadcrumbSchema, pageMeta } from "../seo";
 
 export const metadata = {
   ...pageMeta({
@@ -84,13 +85,19 @@ function ProductPreview() {
 }
 
 export default function DemoPage() {
+  const crumbs = breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Interactive Demo", path: "/demo" },
+  ]);
+
   return (
     <div className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <a className={styles.skipLink} href="#demo-form">Skip to access form</a>
       <header className={styles.header}>
-        <a href="/" aria-label="RevPhlo home" className={styles.logo}>
-          <Image src="/logo.png" alt="RevPhlo" width={426} height={96} priority />
-        </a>
+        <Link href="/" aria-label="RevPhlo home" className={styles.logo}>
+          <Image src="/logo.png" alt="RevPhlo" width={132} height={26} priority />
+        </Link>
         <a className={styles.login} href="https://app.revphlo.com">
           Already a customer? <span>Log in</span>
         </a>
@@ -122,9 +129,52 @@ export default function DemoPage() {
         </aside>
       </main>
 
+      <section
+        aria-label="What you will explore in the sandbox"
+        style={{
+          maxWidth: 1120,
+          margin: "24px auto 48px",
+          padding: "32px 24px 0",
+          borderTop: "1px solid rgba(255,255,255,0.08)",
+        }}
+      >
+        <h2 style={{ fontSize: 20, fontWeight: 700, color: "#F9FAFB", marginBottom: 16 }}>
+          What you&rsquo;ll see inside the live RevPhlo sandbox
+        </h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 18, fontSize: 14, color: "#9CA3AF", lineHeight: 1.6 }}>
+          <div>
+            <strong style={{ color: "#F3F4F6", display: "block", marginBottom: 6 }}>
+              <Link href="/features/revenue-attribution" style={{ color: "#93C5FD", textDecoration: "underline" }}>Call-to-Cash Attribution</Link>
+            </strong>
+            Filter verified cash collected, true close rate, and blended show rate across ad sources, funnels, setters, and closers.
+          </div>
+          <div>
+            <strong style={{ color: "#F3F4F6", display: "block", marginBottom: 6 }}>
+              <Link href="/features/ai-call-notes" style={{ color: "#93C5FD", textDecoration: "underline" }}>AI Post-Call Notes</Link>
+            </strong>
+            Inspect structured Fathom call outcomes, objections, and next steps synced automatically to GoHighLevel and HubSpot.
+          </div>
+          <div>
+            <strong style={{ color: "#F3F4F6", display: "block", marginBottom: 6 }}>
+              <Link href="/features/stripe-payment-matching" style={{ color: "#93C5FD", textDecoration: "underline" }}>Stripe Payment Matching</Link>
+            </strong>
+            See how mismatched checkout emails, payment plans, failed charges, and refunds reconcile cleanly to the right closer.
+          </div>
+          <div>
+            <strong style={{ color: "#F3F4F6", display: "block", marginBottom: 6 }}>
+              <Link href="/features/sales-leaderboards" style={{ color: "#93C5FD", textDecoration: "underline" }}>Live Leaderboards &amp; Portals</Link>
+            </strong>
+            Preview real-time closer rankings, personal rep KPI portals, and{" "}
+            <Link href="/integrations" style={{ color: "#93C5FD", textDecoration: "underline" }}>native stack integrations</Link>.
+          </div>
+        </div>
+      </section>
+
       <footer className={styles.footer}>
         <span>&copy; {new Date().getFullYear()} RevPhlo</span>
-        <a href="https://revphlo.firstpromoter.com/" target="_blank" rel="noopener">Become an Affiliate</a>
+        <Link href="/compare">Compare</Link>
+        <Link href="/blog">Blog</Link>
+        <a href="https://revphlo.firstpromoter.com/" target="_blank" rel="noopener nofollow sponsored">Become an Affiliate</a>
         <span>Built for high-performing sales teams.</span>
       </footer>
     </div>

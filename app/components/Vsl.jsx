@@ -90,8 +90,9 @@ export default function VslPlayer() {
         <img
           className="vsl__poster-image"
           src={THUMBNAIL_URL}
-          alt=""
-          aria-hidden="true"
+          alt="RevPhlo 3-minute post-booking sales intelligence product demo preview"
+          width={1280}
+          height={720}
           loading="eager"
           fetchPriority="high"
         />

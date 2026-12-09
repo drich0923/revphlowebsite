@@ -1,67 +1,123 @@
-import ArticleLayout from "../../components/ArticleLayout";
-import { SITE_URL, pageMeta } from "../../seo";
+import Link from "next/link";
+import ArticleLayout, { EditorialFigure } from "../../components/ArticleLayout";
+import { breadcrumbSchema, pageMeta } from "../../seo";
+
+const PATH = "/compare/revphlo-vs-hubspot-reporting";
 
 export const metadata = pageMeta({
   title: "RevPhlo vs HubSpot Reporting | RevPhlo",
   description:
     "RevPhlo and HubSpot reporting compared for high ticket setter closer teams, including where each one fits after the call is booked.",
-  path: "/compare/revphlo-vs-hubspot-reporting",
+  path: PATH,
 });
 
 export default function RevPhloVsHubSpot() {
-  return (
-    <ArticleLayout>
-      <div style={{ fontSize: 13, color: "#9CA3AF", marginBottom: 32 }}>
-        <a href={SITE_URL} style={{ color: "#9CA3AF", textDecoration: "none" }}>Home</a>
-        {" → "}
-        <span>Compare</span>
-        {" → "}
-        <span style={{ color: "#6B7280" }}>RevPhlo vs HubSpot Reporting</span>
-      </div>
+  const crumbs = breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Compare", path: "/compare" },
+    { name: "RevPhlo vs HubSpot Reporting", path: PATH },
+  ]);
 
-      <div style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: 2.5, color: "#3361FF", fontWeight: 600, marginBottom: 16 }}>Comparison</div>
+  return (
+    <ArticleLayout
+      relatedLinks={[
+        { href: "/integrations/hubspot", tag: "Integration", label: "HubSpot Sales Intelligence Integration" },
+        { href: "/compare/revphlo-vs-gohighlevel-reporting", tag: "Comparison", label: "RevPhlo vs GoHighLevel Reporting" },
+        { href: "/features/revenue-attribution", tag: "Feature", label: "High-Ticket Revenue Attribution" },
+      ]}
+    >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+
+      <nav aria-label="Breadcrumb" style={{ fontSize: 13, color: "#6B7280", marginBottom: 28 }}>
+        <Link href="/" style={{ color: "#6B7280", textDecoration: "none" }}>Home</Link>
+        {" / "}
+        <Link href="/compare" style={{ color: "#6B7280", textDecoration: "none" }}>Compare</Link>
+        {" / "}
+        <span>RevPhlo vs HubSpot Reporting</span>
+      </nav>
+
+      <div style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: 2.5, color: "#3361FF", fontWeight: 600, marginBottom: 14 }}>
+        Comparison
+      </div>
 
       <h1>RevPhlo vs HubSpot Reporting for High-Ticket Sales Teams</h1>
 
-      <p>HubSpot is one of the most established CRM and reporting platforms in the market. It offers robust reporting, dashboards, and analytics across marketing, sales, and service. RevPhlo is a focused sales intelligence tool built specifically for high-ticket setter-closer teams.</p>
+      <p>
+        HubSpot is one of the most established CRM and reporting platforms in the market. It offers robust reporting, dashboards, and analytics across marketing, sales, and service. RevPhlo is a focused sales intelligence tool built specifically for high-ticket setter-closer teams.
+      </p>
 
-      <p>These are different tools solving different problems. This comparison helps you understand which is the right fit — and how they can work together.</p>
+      <p>
+        RevPhlo actually integrates natively with <Link href="/integrations/hubspot">HubSpot</Link>. This isn&rsquo;t an either/or decision — you can keep HubSpot as your CRM and layer RevPhlo on top for post-booking intelligence.
+      </p>
+
+      <EditorialFigure
+        src="/visuals/compare-crm-reporting.svg"
+        alt="Comparison between native HubSpot CRM reporting and RevPhlo post-booking sales intelligence"
+        caption="HubSpot manages the full customer lifecycle; RevPhlo adds closer-level cash attribution, AI call notes, and live leaderboards."
+      />
+
+      <h2>Side-by-Side Comparison</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>HubSpot Reporting</th>
+            <th>RevPhlo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Primary Focus</strong></td>
+            <td>Deal stages, contacts &amp; marketing touchpoints</td>
+            <td>Post-booking cash collected by closer, setter &amp; source</td>
+          </tr>
+          <tr>
+            <td><strong>AI Post-Call Notes</strong></td>
+            <td>Basic transcription in Enterprise tier</td>
+            <td>Structured disposition, objections &amp; next steps from Fathom/Zoom</td>
+          </tr>
+          <tr>
+            <td><strong>Payment Matching</strong></td>
+            <td>Treats Stripe as deal properties</td>
+            <td>Auto-matches Stripe, ThriveCart &amp; Whop across mismatched emails</td>
+          </tr>
+          <tr>
+            <td><strong>Live Closer Leaderboards</strong></td>
+            <td>Manual custom reports (no rep portal)</td>
+            <td>Real-time cash, close rate &amp; show rate leaderboards</td>
+          </tr>
+          <tr>
+            <td><strong>Setup Effort</strong></td>
+            <td>Requires custom properties &amp; Ops configuration</td>
+            <td>48-hour OAuth connect; pre-built for setter-closer teams</td>
+          </tr>
+        </tbody>
+      </table>
 
       <h2>Different Tools for Different Jobs</h2>
+      <p>
+        HubSpot is a full CRM platform designed for companies that want to manage their entire customer lifecycle inside one system. Its reporting is built around deals, contacts, companies, and marketing touchpoints.
+      </p>
+      <p>
+        RevPhlo sits on top of your CRM and adds the post-booking analytics that CRMs don&rsquo;t provide: <Link href="/features/ai-call-notes">AI call notes</Link>, <Link href="/features/revenue-attribution">call-to-cash revenue attribution</Link>, <Link href="/features/sales-leaderboards">live leaderboards</Link>, and <Link href="/features/stripe-payment-matching">multi-processor payment matching</Link> across Stripe, ThriveCart, and Whop.
+      </p>
 
-      <p>HubSpot is a full CRM platform designed for companies that want to manage their entire customer lifecycle inside one system. Its reporting is built around the HubSpot data model — deals, contacts, companies, and marketing touchpoints.</p>
+      <h2>Where HubSpot Falls Short for High-Ticket Teams</h2>
+      <h3>Marketing Touchpoints vs. Cash Collected by Closer</h3>
+      <p>
+        HubSpot&rsquo;s attribution reporting is marketing-focused — it shows which touchpoints influenced a closed-won deal. High-ticket leaders need to know which ad campaigns and setters produce actual collected cash in Stripe, broken down by the closer who took the call.
+      </p>
 
-      <p>RevPhlo is not a CRM. It is the intelligence layer that sits on top of your CRM — including HubSpot itself — and adds the post-booking analytics that CRMs don't provide: AI call notes, revenue attribution to cash collected, live leaderboards, and payment matching across processors like Stripe, ThriveCart, and Whop.</p>
-
-      <p>RevPhlo actually integrates with HubSpot. So this isn't an either/or decision — you can use HubSpot as your CRM and RevPhlo as your sales intelligence layer.</p>
-
-      <h2>Feature Comparison</h2>
-
-      <h3>Post-Booking Intelligence</h3>
-      <p>HubSpot reporting is centered on pipeline stages, deal values, and marketing attribution. RevPhlo is centered on what happens after the call is booked: what the closer said, whether the prospect paid, which source produced cash collected, and who's leading the team right now.</p>
-
-      <h3>AI Post-Call Notes</h3>
-      <p>HubSpot offers call recording and transcription in its Sales Hub Enterprise tier. RevPhlo generates AI-powered call summaries that include disposition, objections, sentiment, commitments, and action items — automatically tied to the closer's performance record and the payment.</p>
-
-      <h3>Revenue Attribution</h3>
-      <p>HubSpot's attribution reporting is marketing-focused — it tracks which marketing touchpoints influenced a deal. RevPhlo's attribution is revenue-focused — it traces cash collected back through the closer, the setter, the funnel, and the ad source. For high-ticket teams that need to know which ad campaigns produce actual collected revenue (not just leads or closed-won deals), RevPhlo provides a more direct answer.</p>
-
-      <h3>Payment Matching</h3>
-      <p>HubSpot can integrate with Stripe, but it treats payments as deal properties — it does not automatically match payments to the closer who earned them or trace the payment back to the original traffic source. RevPhlo auto-matches every payment — whether from Stripe, ThriveCart, or Whop — to the closer, the call, and the ad source.</p>
-
-      <h3>Live Leaderboards</h3>
-      <p>HubSpot does not have a dedicated leaderboard feature. You can build custom reports that approximate a leaderboard, but they require manual configuration and do not update in real time. RevPhlo has purpose-built leaderboards that rank closers by cash collected, close rate, show rate, and revenue per call — updated live.</p>
-
-      <h3>Setup Time</h3>
-      <p>RevPhlo connects to HubSpot (or GoHighLevel) and your payment processors in 48 hours with no migration required.</p>
+      <h3>Failed Charges, Payment Plans &amp; Split Commissions</h3>
+      <p>
+        In high-ticket sales, CRM deal values diverge from bank deposits whenever a card declines, a prospect pays on a 3-pay plan, or a refund hits. RevPhlo reconciles every payment event automatically and adjusts closer revenue and leaderboards in real time.
+      </p>
 
       <h2>How They Work Together</h2>
-
-      <p>HubSpot handles CRM, pipeline, email sequences, and marketing automation. RevPhlo sits on top and adds the sales intelligence HubSpot wasn't designed to provide — closer-level cash analytics, AI call summaries, real-time leaderboards, and multi-processor payment matching. You don't choose between them. You use both.</p>
-
-      <h2>Summary</h2>
-
-      <p>HubSpot is a comprehensive CRM platform. RevPhlo is a focused sales intelligence layer. If you're a high-ticket team on HubSpot (or GoHighLevel) that needs real-time closer analytics, revenue attribution, and AI call notes, RevPhlo adds the layer your CRM is missing.</p>
+      <p>
+        HubSpot handles CRM, pipeline, email sequences, and marketing automation. RevPhlo connects via OAuth in 48 hours and delivers closer-level cash analytics, AI call summaries, and real-time leaderboards. See what a connected dashboard looks like in our <Link href="/demo">interactive demo</Link>.
+      </p>
     </ArticleLayout>
   );
 }

@@ -14,7 +14,7 @@ import Footer from "./components/Footer";
 import StickyBar from "./components/StickyBar";
 import RevealManager from "./components/RevealManager";
 import { FAQ_ITEMS } from "./components/faq-data";
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageMeta } from "./seo";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SOFTWARE_APPLICATION_SCHEMA, pageMeta } from "./seo";
 
 export const metadata = pageMeta({
   title: DEFAULT_TITLE,
@@ -35,6 +35,7 @@ const faqJsonLd = {
 export default function Home() {
   return (
     <div className="site">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SOFTWARE_APPLICATION_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <a href="#main" className="skip-link">
         Skip to content
