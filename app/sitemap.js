@@ -18,16 +18,32 @@ const INTEGRATION_SLUGS = [
   "hubspot",
   "zoom",
   "whop",
+  "close",
+  "google-meet",
+  "fanbasis",
+  "thrivecart",
+  "typeform",
+  "slack",
+  "zapier",
 ];
 
 const COMPARE_SLUGS = [
   "revphlo-vs-gohighlevel-reporting",
   "revphlo-vs-hubspot-reporting",
+  "revphlo-vs-close-crm-reporting",
+  "revphlo-vs-gong",
   "revphlo-vs-databox",
   "revphlo-vs-spreadsheets",
   "revphlo-vs-hyros",
   "hyros-pricing",
   "revphlo-vs-cometly",
+  "cometly-pricing",
+];
+
+const TOOL_SLUGS = [
+  "close-rate-calculator",
+  "closer-commission-calculator",
+  "sales-funnel-leak-calculator",
 ];
 
 const GUIDE_SLUGS = [
@@ -56,6 +72,8 @@ export default function sitemap() {
     entry("/demo", { lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.9 }),
     entry("/integrations", { lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.85 }),
     entry("/compare", { lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.85 }),
+    entry("/tools", { lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.85 }),
+    entry("/research/high-ticket-sales-benchmarks", { lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.9 }),
     entry("/blog", { lastModified: latestPostDate, changeFrequency: "weekly", priority: 0.8 }),
     entry("/about", { lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.7 }),
   ];
@@ -84,6 +102,14 @@ export default function sitemap() {
     })
   );
 
+  const toolPages = TOOL_SLUGS.map((slug) =>
+    entry(`/tools/${slug}`, {
+      lastModified: CONTENT_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    })
+  );
+
   const guidePages = GUIDE_SLUGS.map((slug) =>
     entry(`/blog/${slug}`, {
       lastModified: CONTENT_UPDATED,
@@ -105,6 +131,7 @@ export default function sitemap() {
     ...featurePages,
     ...integrationPages,
     ...comparePages,
+    ...toolPages,
     ...guidePages,
     ...blogPages,
   ];

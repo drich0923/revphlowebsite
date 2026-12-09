@@ -61,5 +61,38 @@ export function IntegrationMark({ name, className }) {
       </Mark>
     );
   }
+  if (name === "Close") {
+    return (
+      <Mark viewBox="0 0 100 100" className={className}>
+        <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" strokeWidth="14" strokeDasharray="152 60" strokeLinecap="round" transform="rotate(-38 50 50)" />
+        <circle cx="68" cy="50" r="7" />
+      </Mark>
+    );
+  }
+  if (name === "Google Meet") {
+    return (
+      <Mark viewBox="0 0 100 100" className={className}>
+        <rect x="12" y="24" width="52" height="52" rx="10" fill="none" stroke="currentColor" strokeWidth="10" />
+        <path d="M64 42 L88 26 V74 L64 58 Z" />
+      </Mark>
+    );
+  }
+  if (name === "Fanbasis") {
+    return (
+      <Mark viewBox="0 0 100 100" className={className}>
+        <path d="M24 20 H78 V34 H38 V46 H70 V60 H38 V82 H24 Z" />
+      </Mark>
+    );
+  }
+  if (name === "Typeform") {
+    return (
+      <Mark viewBox="0 0 100 100" className={className}>
+        <rect x="16" y="22" width="68" height="14" rx="4" />
+        <rect x="16" y="45" width="48" height="14" rx="4" />
+        <circle cx="76" cy="52" r="8" />
+        <rect x="16" y="68" width="32" height="14" rx="4" />
+      </Mark>
+    );
+  }
   return null;
 }

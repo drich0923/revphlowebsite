@@ -2,27 +2,27 @@
 // in app/page.js. Keep both in sync by editing only this file.
 export const FAQ_ITEMS = [
   {
-    q: "What CRM / tech stack does RevPhlo work with?",
-    a: "RevPhlo connects with tools such as GoHighLevel, HubSpot, Zoom, Stripe, Fathom, Zapier, Slack, and Whop. Setup shows the connection method, access, and configuration needed for the tools your business uses.",
+    q: "What CRM, call recording, and payment stack does RevPhlo work with?",
+    a: "RevPhlo connects natively with GoHighLevel, HubSpot, and Close CRM; Fathom, Zoom, Google Meet, Google Calendar, HubSpot transcripts, and Aloware; Stripe, Whop, Fanbasis, and ThriveCart; plus Typeform, Slack, and Zapier webhooks. You keep your existing stack — setup walks you through each connection step.",
   },
   {
     q: "How long does setup take?",
-    a: "Setup starts directly after checkout. The time needed depends on your tools and who has access to them. RevPhlo guides you through each question and action. You can share tasks with teammates. The full dashboard opens after all required setup checks pass; you do not need to wait for a real sale.",
+    a: "Setup starts directly after checkout. The time needed depends on your tools and who has access to them. RevPhlo guides you through each question and action, and you can share tasks with teammates. Your full dashboard opens as soon as required setup checks pass — no waiting for a new sale.",
   },
   {
-    q: "How do the AI post-call notes work?",
-    a: "RevPhlo pulls from your Fathom call recordings and uses AI to auto-generate post-call notes — outcome, objection type, prospect details, follow-up actions. Reps just review and confirm. No manual EODs needed.",
+    q: "How do the AI post-call notes work — do reps still review them?",
+    a: "RevPhlo drafts structured post-call notes from your Fathom, Zoom, Google Meet, or HubSpot recordings — capturing outcome, objections, prospect context, and next steps. Reps open their pending PCN, verify or adjust details in 1–2 minutes, and click confirm. AI drafts; your team reviews — replacing 30–60 minutes of manual EOD forms.",
   },
   {
     q: "What kind of teams is RevPhlo built for?",
-    a: "High-ticket coaching businesses, agencies, SaaS companies, and enterprise sales orgs running sales teams at scale. Whether you're an SMB with 5 reps or an enterprise with 50, if you need post-booking visibility, RevPhlo is built for you.",
+    a: "High-ticket coaching businesses, agencies, info-product companies, SaaS teams, and B2B sales orgs closing $3K–$30K+ offers on booked calls. Whether you run 4 reps or manage 12+ client sales floors, RevPhlo gives owners, managers, and closers one shared source of truth.",
   },
   {
     q: "Can my sales reps see their own data?",
-    a: "Yes — every rep gets their own portal with personal KPIs, a daily task queue, call recordings, and shareable leaderboard wins.",
+    a: "Yes — every rep gets their own portal with personal KPIs, pending post-call notes, call recordings, follow-up queues, and live leaderboard rankings.",
   },
   {
-    q: "How does payment matching work?",
-    a: "Stripe payments sync automatically. When the paying email doesn't match the appointment email, search by name or date, match it to the right call, and all attribution data syncs instantly.",
+    q: "How does payment matching work across Stripe, Whop, and other processors?",
+    a: "Payments from Stripe, Whop, Fanbasis, ThriveCart, or Zapier sync automatically with configurable deposit thresholds and minimum payment filters. When a buyer checks out with a different email than they used to book, search by name, email, or date to match the payment to the exact call, closer, setter, and lead source in seconds.",
   },
 ];

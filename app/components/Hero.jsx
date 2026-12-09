@@ -23,8 +23,10 @@ export default function Hero() {
           </span>
         </h1>
         <p className="hero__sub">
-          RevPhlo pulls directly from Fathom, GoHighLevel, and Stripe so you get true attribution,
-          auto-generated post-call notes, and zero rep guessing &mdash; without changing your stack.
+          Your team is taking calls. Where are sales getting stuck? RevPhlo connects your CRM, call
+          recordings, and payment processors &mdash; GoHighLevel, HubSpot, Close, Zoom, Google Meet,
+          Fathom, Stripe, Whop, Fanbasis, and more &mdash; for verified attribution, reviewed AI
+          post-call notes, and zero rep guessing without changing your stack.
         </p>
         <div className="hero__ctas">
           <a href="#book" className="btn btn--primary">

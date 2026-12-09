@@ -4,9 +4,9 @@ import { breadcrumbSchema, pageMeta } from "../seo";
 import { INTEGRATIONS_DATA } from "./integrations-data";
 
 export const metadata = pageMeta({
-  title: "RevPhlo Integrations | GoHighLevel, Fathom, Stripe, HubSpot & More",
+  title: "RevPhlo Integrations | 13+ CRMs, Call Recorders & Payment Tools",
   description:
-    "Connect RevPhlo to GoHighLevel, HubSpot, Fathom, Zoom, Stripe, Whop, ThriveCart, Zapier, and Slack in 48 hours without migrating your stack.",
+    "Connect RevPhlo to GoHighLevel, HubSpot, Close CRM, Fathom, Zoom, Google Meet, Stripe, Whop, Fanbasis, ThriveCart, Typeform, Slack, and Zapier without migrating your stack.",
   path: "/integrations",
 });
 
@@ -32,10 +32,10 @@ export default function IntegrationsHub() {
           Integrations
         </p>
         <h1 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: "clamp(34px, 5vw, 48px)", lineHeight: 1.12, letterSpacing: -0.8, color: T.dark, marginBottom: 16 }}>
-          Plugs Into Your Existing High-Ticket Stack in 48 Hours
+          Plugs Into Your Existing High-Ticket Stack
         </h1>
-        <p style={{ fontSize: 18, color: T.text2, lineHeight: 1.65, maxWidth: 660, marginBottom: 44 }}>
-          RevPhlo connects directly to your CRM, call recorder, and payment processors so you get verified call-to-cash attribution, AI post-call notes, and live leaderboards without migrating tools.
+        <p style={{ fontSize: 18, color: T.text2, lineHeight: 1.65, maxWidth: 680, marginBottom: 44 }}>
+          You don&rsquo;t need GoHighLevel, Fathom, and Stripe to run RevPhlo. Connect your CRM (GoHighLevel, HubSpot, or Close), your call recorder (Fathom, Zoom, Google Meet, or HubSpot), and your payment processors (Stripe, Whop, Fanbasis, ThriveCart, or Zapier) into one verified post-booking view.
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20, marginBottom: 56 }}>
@@ -73,12 +73,12 @@ export default function IntegrationsHub() {
 
         <section style={{ background: T.white, border: `1px solid ${T.border}`, borderRadius: 16, padding: "32px 32px", marginBottom: 40 }}>
           <h2 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 24, color: T.dark, marginBottom: 12 }}>
-            Also Supported: Slack, Zapier &amp; ThriveCart
+            Using a Custom Dialer, Calendar, or Processor?
           </h2>
           <p style={{ fontSize: 15, color: T.text2, lineHeight: 1.7 }}>
-            Push real-time deal wins and failed-charge alerts straight into Slack, match ThriveCart checkouts alongside{" "}
-            <Link href="/integrations/stripe" style={{ color: T.blue, textDecoration: "underline" }}>Stripe</Link> and{" "}
-            <Link href="/integrations/whop" style={{ color: T.blue, textDecoration: "underline" }}>Whop</Link>, and connect custom webhooks via Zapier. See how all pieces fit together in our{" "}
+            Alongside native integrations for CRMs, call recorders, and checkout tools, RevPhlo supports{" "}
+            <Link href="/integrations/zapier" style={{ color: T.blue, textDecoration: "underline" }}>Zapier &amp; webhooks</Link>, Aloware call ingestion, and custom payment workflows. Confirm your exact stack during a{" "}
+            <Link href="/#book" style={{ color: T.blue, textDecoration: "underline" }}>20-minute walkthrough</Link> or explore the{" "}
             <Link href="/demo" style={{ color: T.blue, textDecoration: "underline" }}>interactive demo</Link>.
           </p>
         </section>

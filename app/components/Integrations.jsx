@@ -3,13 +3,17 @@ import { IntegrationMark } from "./IntegrationLogos";
 
 const INTEGRATIONS = [
   { name: "GoHighLevel", href: "/integrations/gohighlevel" },
-  { name: "Zoom", href: "/integrations/zoom" },
-  { name: "Stripe", href: "/integrations/stripe" },
-  { name: "Fathom", href: "/integrations/fathom" },
-  { name: "Zapier", href: "/integrations" },
-  { name: "Slack", href: "/integrations" },
   { name: "HubSpot", href: "/integrations/hubspot" },
+  { name: "Close", href: "/integrations/close" },
+  { name: "Fathom", href: "/integrations/fathom" },
+  { name: "Zoom", href: "/integrations/zoom" },
+  { name: "Google Meet", href: "/integrations/google-meet" },
+  { name: "Stripe", href: "/integrations/stripe" },
   { name: "Whop", href: "/integrations/whop" },
+  { name: "Fanbasis", href: "/integrations/fanbasis" },
+  { name: "Typeform", href: "/integrations/typeform" },
+  { name: "Slack", href: "/integrations/slack" },
+  { name: "Zapier", href: "/integrations/zapier" },
 ];
 
 export default function Integrations() {

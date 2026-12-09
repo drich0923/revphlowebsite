@@ -265,7 +265,323 @@ export const INTEGRATIONS_DATA = [
     relatedLinks: [
       { href: "/features/stripe-payment-matching", tag: "Feature", label: "Automated Payment Matching" },
       { href: "/integrations/stripe", tag: "Integration", label: "Stripe Integration" },
+      { href: "/integrations/fanbasis", tag: "Integration", label: "Fanbasis Integration" },
+    ],
+  },
+  {
+    slug: "close",
+    name: "Close CRM",
+    category: "CRM & Calendars",
+    title: "Close CRM Sales Reporting & Attribution Integration | RevPhlo",
+    h1: "Close CRM Post-Booking Sales Intelligence Integration",
+    description:
+      "Connect Close CRM to RevPhlo to import opportunities, pipelines, custom fields, and Meeting activities — adding AI post-call notes, cash-collected closer attribution, and live leaderboards.",
+    visual: {
+      src: "/visuals/ghl-reporting-layer.svg",
+      alt: "Close CRM pipelines and Meeting activities synced into RevPhlo for verified call-to-cash attribution and closer leaderboards",
+      caption: "Keep Close CRM for high-velocity outbound and pipelines — add RevPhlo for verified cash collected and AI call notes.",
+    },
+    intro:
+      "Close CRM is built for fast outbound calling and pipeline speed, but native Close reporting stops short of reconciling Stripe, Whop, or Fanbasis cash collected with Fathom, Zoom, or Google Meet call outcomes. RevPhlo connects directly to Close to import contacts, leads, opportunities, pipelines, custom fields, and Meeting activities — with optional opportunity stage write-back when enabled.",
+    highlights: [
+      {
+        title: "Imports Opportunities, Pipelines, Custom Fields & Meeting Activities",
+        body: "Automatically syncs Close organization users, lead sources, pipelines, statuses, and booked meetings into one post-booking reporting view.",
+      },
+      {
+        title: "Optional Opportunity Stage Write-Back",
+        body: "Keep Close pipeline statuses aligned automatically when a rep confirms a post-call note or a matched payment clears — without manual CRM cleanup.",
+      },
+      {
+        title: "Closer × Setter × Lead Source Cash Attribution",
+        body: "Reconciles Close opportunities against actual collected cash in Stripe, Whop, Fanbasis, or ThriveCart so leaderboards reflect cleared deposits, not guessed deal value.",
+      },
+      {
+        title: "Clean Disconnect & History Retention",
+        body: "Revoke Close access at any time while preserving historical reporting accuracy across past periods.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What data does RevPhlo sync from Close CRM?",
+        answer:
+          "RevPhlo syncs organization and user details, contacts, leads, opportunities, pipelines and statuses, selected custom fields, and Meeting activities to power appointment tracking, rep/source mapping, and optional opportunity status updates.",
+      },
+      {
+        question: "Does RevPhlo replace Close CRM?",
+        answer:
+          "No. Your team continues dialing, emailing, and managing leads inside Close while RevPhlo adds AI post-call notes, payment matching, and call-to-cash closer attribution.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/compare/revphlo-vs-close-crm-reporting", tag: "Comparison", label: "RevPhlo vs Close CRM Reporting" },
+      { href: "/features/revenue-attribution", tag: "Feature", label: "Call-to-Cash Revenue Attribution" },
+      { href: "/integrations/google-meet", tag: "Integration", label: "Google Meet & Calendar Integration" },
+    ],
+  },
+  {
+    slug: "google-meet",
+    name: "Google Meet & Calendar",
+    category: "Call Recording & AI Notes",
+    title: "Google Meet & Google Calendar Sales Call Tracking | RevPhlo",
+    h1: "Google Meet & Google Calendar Sales Intelligence Integration",
+    description:
+      "Connect Google Meet and Google Calendar to RevPhlo to verify prospect attendance, ingest call transcripts, and auto-draft AI post-call notes without Fathom or manual EODs.",
+    visual: {
+      src: "/visuals/fathom-to-ghl-workflow.svg",
+      alt: "Google Meet transcripts and Google Calendar attendees flowing into RevPhlo AI post-call notes and verified close-rate dashboards",
+      caption: "Turn Google Meet transcripts and Google Calendar attendance directly into reviewed AI post-call notes and true show rates.",
+    },
+    intro:
+      "If your sales team runs closing calls on Google Meet instead of Zoom or Fathom, you shouldn't have to install another meeting bot just to stop chasing EOD reports. RevPhlo integrates directly with Google Meet and Google Calendar — following Google's API Services User Data Policy (including Limited Use) — to match sales calls to booked appointments, verify attendance, store transcripts, and draft AI post-call notes.",
+    highlights: [
+      {
+        title: "Automatic Prospect Attendance & Show Verification",
+        body: "Matches Google Calendar attendees and Google Meet participation data to booked CRM slots so no-shows never distort closer close rates.",
+      },
+      {
+        title: "Native Google Meet Transcript Ingestion",
+        body: "Pulls Google Meet transcript entries directly into RevPhlo to draft structured outcomes, buyer objections, and follow-up actions for 1-minute rep review.",
+      },
+      {
+        title: "No Separate Bot Required",
+        body: "Works cleanly for teams standardizing on Google Workspace across GoHighLevel, HubSpot, or Close CRM.",
+      },
+      {
+        title: "Google API Limited Use Compliant",
+        body: "Data from Google Meet and Google Calendar is used strictly for appointment matching, attendance, transcripts, and AI post-call notes — and disconnecting stops future imports immediately.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do we need Fathom if our reps use Google Meet?",
+        answer:
+          "No. RevPhlo ingests Google Meet transcript entries and Google Calendar attendance directly to draft AI post-call notes and verify held calls.",
+      },
+      {
+        question: "What happens if we disconnect Google Meet?",
+        answer:
+          "Disconnecting Google Meet immediately stops future imports and revokes RevPhlo's Google access while preserving existing historical reports under your account retention settings.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/features/ai-call-notes", tag: "Feature", label: "AI Post-Call Notes" },
+      { href: "/integrations/zoom", tag: "Integration", label: "Zoom Integration" },
+      { href: "/integrations/fathom", tag: "Integration", label: "Fathom Integration" },
+    ],
+  },
+  {
+    slug: "fanbasis",
+    name: "Fanbasis",
+    category: "Payments & High-Ticket Checkout",
+    title: "Fanbasis Payment Attribution & Closer Tracking | RevPhlo",
+    h1: "Fanbasis Payment Matching & Closer Attribution",
+    description:
+      "Sync Fanbasis high-ticket payments, split-pay installments, and deposits into RevPhlo so every collected dollar maps to the right closer, setter, and lead source.",
+    visual: {
+      src: "/visuals/stripe-payment-matching.svg",
+      alt: "Fanbasis high-ticket payment records matched in RevPhlo to the exact sales call, closer, setter, and marketing source",
+      caption: "Reconcile Fanbasis high-ticket checkouts alongside Stripe and Whop in one verified revenue ledger.",
+    },
+    intro:
+      "Coaching programs, creator-led offers, and high-ticket agencies increasingly process payments through Fanbasis alongside Stripe and Whop. RevPhlo pulls Fanbasis payment records directly into your post-booking attribution ledger so every deposit, pay-in-full, and installment credits the exact closer, setter, and traffic source — even when checkout emails don't match booking emails.",
+    highlights: [
+      {
+        title: "Unified Multi-Processor Cash Collected",
+        body: "Combine Fanbasis, Stripe, Whop, and ThriveCart collections into one real-time closer leaderboard and founder dashboard.",
+      },
+      {
+        title: "Deposit Thresholds & Minimum Payment Filters",
+        body: "Automatically distinguish deposits from full closes and filter out low-ticket noise so high-ticket close rates stay clean.",
+      },
+      {
+        title: "Instant Closer & Setter Commission Reconciliation",
+        body: "Eliminate manual CSV exports from Fanbasis at month-end with verified collected-cash attribution by rep and offer.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can RevPhlo combine Fanbasis payments with Stripe and Whop?",
+        answer:
+          "Yes. Multi-processor teams connect Fanbasis, Stripe, Whop, and ThriveCart into the same RevPhlo workspace so reps and founders see one total collected-cash view.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/features/stripe-payment-matching", tag: "Feature", label: "Automated Payment Matching" },
+      { href: "/integrations/whop", tag: "Integration", label: "Whop Integration" },
+      { href: "/tools/closer-commission-calculator", tag: "Free Tool", label: "Closer Commission Calculator" },
+    ],
+  },
+  {
+    slug: "thrivecart",
+    name: "ThriveCart",
+    category: "Payments & High-Ticket Checkout",
+    title: "ThriveCart High-Ticket Sales Attribution Integration | RevPhlo",
+    h1: "ThriveCart Payment Matching & Sales Attribution",
+    description:
+      "Connect ThriveCart checkouts, payment plans, and upsells to RevPhlo so closer leaderboards and traffic-source ROAS reflect verified collected cash.",
+    visual: {
+      src: "/visuals/stripe-payment-matching.svg",
+      alt: "ThriveCart checkout events matched to booked sales calls, closers, setters, and traffic sources inside RevPhlo",
+      caption: "Turn ThriveCart high-ticket checkouts and payment plans into verified closer attribution.",
+    },
+    intro:
+      "When closers send custom ThriveCart checkout links on Zoom or Google Meet, payments often land under a different email or company card than the CRM booking. RevPhlo reconciles ThriveCart transactions alongside Stripe, Whop, and Fanbasis so every closer close rate and commission payout reflects real collected cash.",
+    highlights: [
+      {
+        title: "Links Checkout Emails to Booked Calls",
+        body: "Match ThriveCart orders to the exact appointment, closer, setter, and UTM source even when buyers pay with a business or spouse's email.",
+      },
+      {
+        title: "Tracks Payment Plans & Failed Rebills",
+        body: "Separates initial cash collected from contracted total so founders never overpay commissions on unpaid installments.",
+      },
+      {
+        title: "Works With Any Connected CRM",
+        body: "Pairs ThriveCart checkout data cleanly with GoHighLevel, HubSpot, or Close CRM appointments.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does ThriveCart require switching away from GoHighLevel or HubSpot?",
+        answer:
+          "No. RevPhlo links ThriveCart transactions directly to appointments imported from GoHighLevel, HubSpot, or Close CRM.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/features/stripe-payment-matching", tag: "Feature", label: "Automated Payment Matching" },
+      { href: "/integrations/stripe", tag: "Integration", label: "Stripe Integration" },
+      { href: "/tools/closer-commission-calculator", tag: "Free Tool", label: "Closer Commission Calculator" },
+    ],
+  },
+  {
+    slug: "typeform",
+    name: "Typeform",
+    category: "Forms & Lead Qualification",
+    title: "Typeform Application & Sales Call Attribution | RevPhlo",
+    h1: "Typeform Lead Application & Qualification Integration",
+    description:
+      "Connect Typeform application forms to RevPhlo to attach qualifying answers directly onto booked sales appointments and see which buyer profiles close at the highest rate.",
+    visual: {
+      src: "/visuals/call-to-cash-attribution.svg",
+      alt: "Typeform application answers matched by email to booked calls and collected revenue in RevPhlo",
+      caption: "Attach Typeform qualifying answers directly to appointments and tie buyer segments to collected cash.",
+    },
+    intro:
+      "High-ticket funnels collect critical buyer context in Typeform applications — current revenue, investment readiness, pain points, and goals — yet that data usually stays trapped in Typeform exports while closers fly blind. RevPhlo maps Typeform responses by email directly onto booked appointments so reps and leaders see which application answers predict closed cash.",
+    highlights: [
+      {
+        title: "Maps Qualifying Questions Directly to Appointments",
+        body: "Select your Typeform application, map the Email match key, and attach high-priority qualifying answers directly onto every sales call record.",
+      },
+      {
+        title: "See Conversion by Buyer Qualification Segment",
+        body: "Stop debating lead quality in Friday meetings — compare show rate, close rate, and cash collected across application brackets.",
+      },
+      {
+        title: "Faster Closer Call Prep",
+        body: "Closers see prospect application answers right alongside booking source and past call context before stepping onto the call.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How does RevPhlo match Typeform submissions to sales calls?",
+        answer:
+          "During setup you select the application form and map the Email field alongside your qualifying questions; RevPhlo automatically attaches matching submissions to the prospect's booked appointment.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/features/revenue-attribution", tag: "Feature", label: "Call-to-Cash Revenue Attribution" },
       { href: "/integrations/gohighlevel", tag: "Integration", label: "GoHighLevel Integration" },
+      { href: "/research/high-ticket-sales-benchmarks", tag: "Data Study", label: "2026 High-Ticket Sales Benchmarks" },
+    ],
+  },
+  {
+    slug: "slack",
+    name: "Slack",
+    category: "Alerts & Team Cadence",
+    title: "Slack Sales Alerts, PCN Notifications & Deal Wins | RevPhlo",
+    h1: "Slack Real-Time Deal Wins & PCN Notifications",
+    description:
+      "Connect Slack to RevPhlo for instant #closed-deals payment alerts, AI post-call note review reminders, and automated weekly sales recaps without reading message history.",
+    visual: {
+      src: "/visuals/closer-leaderboard-metrics.svg",
+      alt: "RevPhlo routing real-time payment wins, PCN review alerts, and weekly sales performance summaries into Slack channels",
+      caption: "Keep the whole floor aligned with real-time verified cash alerts and weekly recaps in Slack.",
+    },
+    intro:
+      "High-ticket teams live in Slack — which is why broken EOD reports used to clog Slack threads at 11 PM every night. RevPhlo flips Slack from a manual reporting chore into a live operational pulse: routing verified payment alerts, PCN Ready reminders, PCN Change updates, and automated Weekly Reports into the exact public or private channels you choose.",
+    highlights: [
+      {
+        title: "Verified Payment Received Alerts (#closed-deals)",
+        body: "Celebrate real collected cash — not unverified CRM stage drags — automatically as Stripe, Whop, or Fanbasis payments clear.",
+      },
+      {
+        title: "PCN Ready & PCN Changed Notifications",
+        body: "Ping reps the moment an AI post-call draft is ready so confirmation takes 1–2 minutes right after the call instead of piling up.",
+      },
+      {
+        title: "Automated Weekly Executive Reports",
+        body: "Deliver clean week-over-week team performance summaries straight to your leadership channel.",
+      },
+      {
+        title: "Delivery-Only Privacy",
+        body: "RevPhlo only posts configured notifications to channels you invite it into — we never read or store your Slack message history.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does RevPhlo work with private Slack channels?",
+        answer:
+          "Yes. Invite the RevPhlo Slack app to any private channel and it becomes selectable for Payment Received, PCN Ready, PCN Changed, or Weekly Report notifications.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/features/sales-leaderboards", tag: "Feature", label: "Live Sales Leaderboards" },
+      { href: "/features/ai-call-notes", tag: "Feature", label: "AI Post-Call Notes" },
+      { href: "/blog/eod-reports-killing-sales-performance", tag: "Guide", label: "Why Slack EOD Reports Fail" },
+    ],
+  },
+  {
+    slug: "zapier",
+    name: "Zapier & Webhooks",
+    category: "Workflows & Custom Stack",
+    title: "Zapier & Webhook Sales Attribution Integration | RevPhlo",
+    h1: "Zapier & Custom Webhook Integration for Any Sales Stack",
+    description:
+      "Use Zapier and webhooks to connect custom CRMs, schedulers, dialers, and payment processors to RevPhlo so every booking, call, and payment lands in one attribution ledger.",
+    visual: {
+      src: "/visuals/call-to-cash-attribution.svg",
+      alt: "Zapier and webhook connectors piping custom CRMs, dialers, and payment gateways into RevPhlo call-to-cash attribution",
+      caption: "Connect custom CRMs, booking tools, dialers, or payment processors via Zapier and signed webhooks.",
+    },
+    intro:
+      "Not every 7-figure sales organization runs the exact same tech stack. Alongside native OAuth integrations for GoHighLevel, HubSpot, Close, Fathom, Zoom, Google Meet, Stripe, Whop, Fanbasis, Typeform, and Slack, RevPhlo supports Zapier workflows and webhooks so you can stream custom bookings, payment gateways, or dialer events directly into your unified revenue intelligence dashboard.",
+    highlights: [
+      {
+        title: "Connect Any Payment Gateway or Financing Tool",
+        body: "Route custom checkout processors, invoicing tools, or financing approvals into RevPhlo's payment-matching ledger via Zapier.",
+      },
+      {
+        title: "Stream Custom Booking & CRM Events",
+        body: "Pipe appointments from custom schedulers, Airtable ops bases, or specialized CRMs without losing closer or UTM attribution.",
+      },
+      {
+        title: "Trigger Downstream Ops & Fulfillment Workflows",
+        body: "Fire downstream onboarding, billing, or commission workflows automatically when a verified payment matches a sales call.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What if our payment processor or scheduler isn't listed as a native OAuth integration?",
+        answer:
+          "You can connect virtually any payment gateway, booking calendar, or CRM via RevPhlo's Zapier integration and webhooks — our onboarding team confirms the exact setup path during your walkthrough.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/integrations", tag: "Hub", label: "View All 13 Integrations" },
+      { href: "/integrations/stripe", tag: "Integration", label: "Stripe Integration" },
+      { href: "/demo", tag: "Interactive Sandbox", label: "Try Interactive Demo" },
     ],
   },
 ];

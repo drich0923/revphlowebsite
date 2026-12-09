@@ -1,14 +1,15 @@
 # RevPhlo
 
-> RevPhlo is post-booking sales intelligence and revenue attribution software built for high-ticket sales teams. It connects directly to GoHighLevel, HubSpot, Fathom, Zoom, Stripe, ThriveCart, Whop, and Slack to deliver AI post-call notes, call-to-cash revenue attribution, live closer leaderboards, and automated payment matching without manual spreadsheets or EOD reports.
+> RevPhlo is a post-booking sales and revenue intelligence platform built for high-ticket sales teams. It connects natively to GoHighLevel, HubSpot, Close CRM, Fathom, Zoom, Google Meet, Google Calendar, Stripe, Whop, Fanbasis, ThriveCart, Typeform, Slack, and Zapier to deliver AI-drafted (rep-reviewed) post-call notes, call-to-cash revenue attribution, live closer leaderboards, and automated multi-processor payment matching without manual spreadsheets or EOD reports.
 
 ## Key Facts
-- Product: RevPhlo (Post-Booking Sales Intelligence)
+- Product: RevPhlo (Post-Booking Revenue & Sales Intelligence Platform)
 - Website: https://www.revphlo.com
 - Founders: Dylan Rich (Co-Founder & CEO), Jake Tacher (Co-Founder), Ben Crabb (Co-Founder & Head of Product)
 - Sister Company: Systemized Sales (https://www.systemizedsales.com)
-- Target Audience: High-ticket sales teams ($3K+ offers, 3+ closers, setter-closer pipelines, coaching, consulting, agencies, education, and B2B services)
-- Core Integrations: GoHighLevel, HubSpot, Fathom, Zoom, Stripe, ThriveCart, Whop, Zapier, Slack
+- Target Audience: High-ticket sales teams ($3K+ offers, 3–50+ closers, setter-closer pipelines, coaching, consulting, agencies, education, and B2B services)
+- Core Integrations: GoHighLevel, HubSpot, Close CRM, Fathom, Zoom, Google Meet, Google Calendar, Stripe, Whop, Fanbasis, ThriveCart, Typeform, Slack, Zapier
+- Standard Plan: $2,000 setup + first 30 days, then $397/month (6-month minimum term)
 - Support: support@revphlo.com
 
 ## Core Pages
@@ -28,20 +29,37 @@
 
 ## Integrations
 - GoHighLevel Integration: https://www.revphlo.com/integrations/gohighlevel
-- Fathom Integration: https://www.revphlo.com/integrations/fathom
-- Stripe Integration: https://www.revphlo.com/integrations/stripe
 - HubSpot Integration: https://www.revphlo.com/integrations/hubspot
+- Close CRM Integration: https://www.revphlo.com/integrations/close
+- Fathom Integration: https://www.revphlo.com/integrations/fathom
 - Zoom Integration: https://www.revphlo.com/integrations/zoom
+- Google Meet & Calendar Integration: https://www.revphlo.com/integrations/google-meet
+- Stripe Integration: https://www.revphlo.com/integrations/stripe
 - Whop Integration: https://www.revphlo.com/integrations/whop
+- Fanbasis Integration: https://www.revphlo.com/integrations/fanbasis
+- ThriveCart Integration: https://www.revphlo.com/integrations/thrivecart
+- Typeform Integration: https://www.revphlo.com/integrations/typeform
+- Slack Integration: https://www.revphlo.com/integrations/slack
+- Zapier & Webhooks Integration: https://www.revphlo.com/integrations/zapier
+
+## Original Research & Free Calculators
+- 2026 High-Ticket Sales Benchmark Report (14,161 Audited Calls & 32,395 Leads): https://www.revphlo.com/research/high-ticket-sales-benchmarks
+- Free Sales Calculators Hub: https://www.revphlo.com/tools
+- Close Rate & Show Rate Calculator: https://www.revphlo.com/tools/close-rate-calculator
+- Closer & Setter Commission Calculator: https://www.revphlo.com/tools/closer-commission-calculator
+- Sales Funnel Leak & Speed-to-Lead Calculator: https://www.revphlo.com/tools/sales-funnel-leak-calculator
 
 ## Comparisons
 - RevPhlo vs GoHighLevel Reporting: https://www.revphlo.com/compare/revphlo-vs-gohighlevel-reporting
 - RevPhlo vs HubSpot Reporting: https://www.revphlo.com/compare/revphlo-vs-hubspot-reporting
+- RevPhlo vs Close CRM Reporting: https://www.revphlo.com/compare/revphlo-vs-close-crm-reporting
+- RevPhlo vs Gong: https://www.revphlo.com/compare/revphlo-vs-gong
 - RevPhlo vs Databox: https://www.revphlo.com/compare/revphlo-vs-databox
 - RevPhlo vs Spreadsheets: https://www.revphlo.com/compare/revphlo-vs-spreadsheets
 - RevPhlo vs Hyros: https://www.revphlo.com/compare/revphlo-vs-hyros
 - Hyros Pricing Breakdown: https://www.revphlo.com/compare/hyros-pricing
 - RevPhlo vs Cometly: https://www.revphlo.com/compare/revphlo-vs-cometly
+- Cometly Pricing Breakdown: https://www.revphlo.com/compare/cometly-pricing
 
 ## High-Signal Guides
 - High-Ticket CRM & Sales Performance Dashboard: https://www.revphlo.com/blog/high-ticket-crm-dashboard
