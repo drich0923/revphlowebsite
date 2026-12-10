@@ -6,6 +6,16 @@ import { EditorialFigure, SubpageFooter, SubpageNav } from "../../components/Art
 import { Icon } from "../../components/Icons";
 
 const POST_VISUALS = {
+  "speed-to-lead-statistics-and-benchmarks": {
+    src: "/visuals/benchmarks-2026-funnel.svg",
+    alt: "2026 high-ticket speed to lead and funnel benchmark chart showing 41.0% uncalled leads, 201-minute median response time, 54.1% show rate, and 23.4% true close rate",
+    caption: "Across 32,395 audited inbound high-ticket leads, 41.0% were never called and 65.2% of dialed leads waited over 60 minutes.",
+    moneyLinks: [
+      { href: "/tools/sales-funnel-leak-calculator", tag: "Free Tool", label: "Calculate Your Uncalled Lead Leak" },
+      { href: "/research/high-ticket-sales-benchmarks", tag: "2026 Study", label: "Full 2026 High-Ticket Benchmark Report" },
+      { href: "/features/revenue-attribution", tag: "Feature", label: "Call-to-Cash Revenue Attribution" },
+    ],
+  },
   "high-ticket-crm-dashboard": {
     src: "/visuals/closer-leaderboard-metrics.svg",
     alt: "Sales performance CRM dashboard comparing native pipeline stages against RevPhlo verified cash collected, show rate, and true close rate",

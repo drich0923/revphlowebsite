@@ -148,6 +148,11 @@ export function pageMeta({ title, description, path, noindex = false, noindexFol
 }
 
 export const POST_META = {
+  "speed-to-lead-statistics-and-benchmarks": {
+    title: "Speed to Lead Statistics (2026): 32,395 Audited Leads | RevPhlo",
+    description:
+      "Original 2026 speed-to-lead statistics from 32,395 audited high-ticket leads: why 41.0% of paid leads go uncalled, 201-min median response times, and how to fix it.",
+  },
   "high-ticket-crm-dashboard": {
     title: "CRM & Sales Performance Dashboard for High-Ticket Teams",
     description:
