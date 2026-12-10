@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SubpageFooter, SubpageNav, T } from "../components/ArticleLayout";
+import { SubpageFooter, SubpageNav } from "../components/ArticleLayout";
+import { Icon } from "../components/Icons";
 import { AUTHOR_DYLAN, SITE_URL, breadcrumbSchema } from "../seo";
 
 export default function About() {
   const founders = [
     {
       name: "Dylan Rich",
-      initials: "DR",
       photo: "/headshot-dylan.jpg",
       title: "Co-Founder & CEO",
       link: { url: "https://www.linkedin.com/in/dylanrich1/", label: "LinkedIn" },
@@ -15,7 +15,6 @@ export default function About() {
     },
     {
       name: "Jake Tacher",
-      initials: "JT",
       photo: "/headshot-jake.png",
       title: "Co-Founder",
       link: { url: "https://www.systemizedsales.com", label: "Systemized Sales" },
@@ -23,7 +22,6 @@ export default function About() {
     },
     {
       name: "Ben Crabb",
-      initials: "BC",
       photo: "/headshot-ben.png",
       title: "Co-Founder & Head of Product",
       bio: "Ben leads product development at RevPhlo. As a sales manager who's lived inside the day-to-day chaos of high-ticket operations, he understands exactly which metrics matter, which workflows break, and where teams lose revenue to bad data. Ben ensures every feature RevPhlo ships solves a real problem that sales managers actually face — not just a problem that looks good on a product roadmap.",
@@ -35,9 +33,7 @@ export default function About() {
     "@type": "AboutPage",
     name: "About RevPhlo",
     url: `${SITE_URL}/about`,
-    mainEntity: {
-      "@id": `${SITE_URL}/#organization`,
-    },
+    mainEntity: { "@id": `${SITE_URL}/#organization` },
     author: AUTHOR_DYLAN,
   };
 
@@ -47,207 +43,148 @@ export default function About() {
   ]);
 
   return (
-    <div style={{ background: T.bg, minHeight: "100vh", fontFamily: "var(--font-dm-sans), sans-serif" }}>
+    <div className="site subpage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
-      <style>{`
-        @media (max-width: 768px) {
-          .sub-nav-links a:not(:last-child) { display: none !important; }
-          .sub-nav-links { gap: 0 !important; }
-        }
-      `}</style>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
 
       <SubpageNav />
 
-      <main style={{ maxWidth: 740, margin: "0 auto", padding: "64px 24px 96px" }}>
-        <p style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: 2.5, color: T.blue, fontWeight: 600, marginBottom: 14 }}>
-          About
-        </p>
-        <h1
-          style={{
-            fontFamily: "var(--font-dm-serif), Georgia, serif",
-            fontSize: "clamp(32px,4vw,44px)",
-            lineHeight: 1.15,
-            letterSpacing: -0.5,
-            color: T.dark,
-            marginBottom: 22,
-          }}
-        >
-          Built by sales operators, for sales operators.
-        </h1>
-        <p style={{ fontSize: 17, color: T.text2, lineHeight: 1.75, marginBottom: 40 }}>
-          RevPhlo exists because the reporting tools available to high-ticket sales teams were never actually built for high-ticket sales teams. We lived the problem — now we&rsquo;re building the solution.
-        </p>
+      <main id="main" className="subpage__main">
+        <div className="subpage__hub subpage__hub--narrow">
+          <div className="protocol">
+            <span className="protocol__index">01</span>
+            <span className="protocol__eyebrow">About RevPhlo</span>
+            <span className="protocol__tick" aria-hidden="true" />
+          </div>
+          <h1 className="subpage__hero-title">Built by sales operators, for sales operators.</h1>
+          <p className="subpage__hero-sub">
+            RevPhlo exists because the reporting tools available to high-ticket sales teams were never actually built for high-ticket sales teams. We lived the problem &mdash; now we&rsquo;re building the solution.
+          </p>
 
-        {/* Origin story */}
-        <div style={{ background: T.white, border: `1px solid ${T.border}`, borderRadius: 16, padding: "36px 36px", marginBottom: 48 }}>
-          <h2 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 22, color: T.dark, marginBottom: 16, lineHeight: 1.3 }}>
-            The problem we lived with every day
-          </h2>
-          <div style={{ fontSize: 15, color: T.text2, lineHeight: 1.75 }}>
-            <p style={{ marginBottom: 16 }}>
-              The data existed across five different tools, nobody&rsquo;s numbers matched, and by the time you compiled a report it was already outdated. Closers spent 20+ minutes every night on end-of-day reports that were still inaccurate. Managers made decisions on gut feel instead of real attribution data. Revenue leaked through the cracks because nobody could trace a dollar from ad click to Stripe payment.
-            </p>
+          <div className="article-card article-body" style={{ marginBottom: 40 }}>
+            <h2 style={{ marginTop: 0 }}>The problem we lived with every day</h2>
             <p>
-              RevPhlo connects directly to the tools high-ticket teams already use —{" "}
-              <Link href="/integrations/gohighlevel" style={{ color: T.blue, textDecoration: "underline" }}>GoHighLevel</Link>,{" "}
-              <Link href="/integrations/stripe" style={{ color: T.blue, textDecoration: "underline" }}>Stripe</Link>,{" "}
-              <Link href="/integrations/fathom" style={{ color: T.blue, textDecoration: "underline" }}>Fathom</Link>,{" "}
-              <Link href="/integrations/zoom" style={{ color: T.blue, textDecoration: "underline" }}>Zoom</Link>, and Slack — and turns fragmented data into a unified sales intelligence dashboard.{" "}
-              <Link href="/features/ai-call-notes" style={{ color: T.blue, textDecoration: "underline" }}>AI-generated post-call notes</Link>,{" "}
-              <Link href="/features/revenue-attribution" style={{ color: T.blue, textDecoration: "underline" }}>automated revenue attribution</Link>,{" "}
-              <Link href="/features/sales-leaderboards" style={{ color: T.blue, textDecoration: "underline" }}>live leaderboards</Link>, and{" "}
-              <Link href="/features/stripe-payment-matching" style={{ color: T.blue, textDecoration: "underline" }}>Stripe payment matching</Link> — everything the spreadsheet was trying to be, except it&rsquo;s accurate and nobody has to type anything.
+              The data existed across five different tools, nobody&rsquo;s numbers matched, and by the time you compiled a report it was already outdated. Closers spent 20+ minutes every night on end-of-day reports that were still inaccurate. Managers made decisions on gut feel instead of real attribution data. Revenue leaked through the cracks because nobody could trace a dollar from ad click to cleared payment.
+            </p>
+            <p style={{ marginBottom: 0 }}>
+              RevPhlo connects directly to the tools high-ticket teams already use &mdash;{" "}
+              <Link href="/integrations">your CRM, call recorders, and payment processors</Link> &mdash; and turns fragmented data into a unified sales intelligence dashboard.{" "}
+              <Link href="/features/ai-call-notes">AI-drafted post-call notes</Link>,{" "}
+              <Link href="/features/revenue-attribution">automated revenue attribution</Link>,{" "}
+              <Link href="/features/sales-leaderboards">live leaderboards</Link>, and{" "}
+              <Link href="/features/stripe-payment-matching">automated payment matching</Link> &mdash; everything the spreadsheet was trying to be, except it&rsquo;s accurate and nobody has to guess.
             </p>
           </div>
-        </div>
 
-        {/* Founders */}
-        <div style={{ marginBottom: 48 }}>
-          <h2 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 24, color: T.dark, marginBottom: 24, lineHeight: 1.3 }}>
-            The team
-          </h2>
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            {founders.map((f) => (
-              <div key={f.name} style={{ background: T.white, border: `1px solid ${T.border}`, borderRadius: 16, padding: "32px 32px" }}>
-                <div style={{ display: "flex", gap: 20, alignItems: "flex-start", marginBottom: 16, flexWrap: "wrap" }}>
-                  <Image
-                    src={f.photo}
-                    alt={`${f.name}, ${f.title} at RevPhlo`}
-                    width={64}
-                    height={64}
-                    style={{
-                      width: 64,
-                      height: 64,
-                      borderRadius: "50%",
-                      objectFit: "cover",
-                      flexShrink: 0,
-                      border: `2px solid ${T.border}`,
-                    }}
-                  />
-                  <div>
-                    <p style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 20, color: T.dark, marginBottom: 4 }}>
-                      {f.name}
-                    </p>
-                    <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-                      <p style={{ fontSize: 14, color: T.blue, fontWeight: 600 }}>{f.title}</p>
-                      {f.link && (
-                        <a
-                          href={f.link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{
-                            fontSize: 13,
-                            color: T.text3,
-                            textDecoration: "none",
-                            borderLeft: `1px solid ${T.border}`,
-                            paddingLeft: 12,
-                          }}
-                        >
-                          {f.link.label} &nearr;
-                        </a>
-                      )}
+          <section style={{ marginBottom: 48 }}>
+            <div className="protocol">
+              <span className="protocol__index">02</span>
+              <span className="protocol__eyebrow">The Team</span>
+              <span className="protocol__tick" aria-hidden="true" />
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              {founders.map((f) => (
+                <div key={f.name} className="article-card" style={{ padding: "28px 32px" }}>
+                  <div style={{ display: "flex", gap: 18, alignItems: "center", marginBottom: 16, flexWrap: "wrap" }}>
+                    <Image
+                      src={f.photo}
+                      alt={`${f.name}, ${f.title} at RevPhlo`}
+                      width={64}
+                      height={64}
+                      style={{
+                        width: 64,
+                        height: 64,
+                        borderRadius: "50%",
+                        objectFit: "cover",
+                        flexShrink: 0,
+                        border: "1px solid rgba(255,255,255,0.14)",
+                      }}
+                    />
+                    <div>
+                      <p style={{ fontFamily: "var(--font-display), Georgia, serif", fontWeight: 700, fontSize: 21, color: "var(--text-1)", marginBottom: 4 }}>
+                        {f.name}
+                      </p>
+                      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                        <p style={{ fontFamily: "var(--font-mono), monospace", fontSize: 12.5, color: "var(--accent-text)", fontWeight: 600 }}>
+                          {f.title}
+                        </p>
+                        {f.link && (
+                          <a
+                            href={f.link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              fontSize: 13,
+                              color: "var(--text-3)",
+                              borderLeft: "1px solid var(--line-2)",
+                              paddingLeft: 12,
+                            }}
+                          >
+                            {f.link.label} &nearr;
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
+                  <p style={{ fontSize: 15, color: "var(--text-2)", lineHeight: 1.75 }}>{f.bio}</p>
                 </div>
-                <p style={{ fontSize: 14.5, color: T.text2, lineHeight: 1.75 }}>{f.bio}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+              ))}
+            </div>
+          </section>
 
-        {/* Why RevPhlo exists */}
-        <div style={{ marginBottom: 48 }}>
-          <h2 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 24, color: T.dark, marginBottom: 16, lineHeight: 1.3 }}>
-            Why RevPhlo exists
-          </h2>
-          <p style={{ fontSize: 15, color: T.text2, lineHeight: 1.75, marginBottom: 16 }}>
-            High-ticket sales teams generate millions in revenue but operate with the reporting infrastructure of a lemonade stand. They use Google Sheets as dashboards, Slack messages as data pipelines, and memory as their source of truth.
-          </p>
-          <p style={{ fontSize: 15, color: T.text2, lineHeight: 1.75, marginBottom: 16 }}>
-            Enterprise CRMs like{" "}
-            <Link href="/compare/revphlo-vs-hubspot-reporting" style={{ color: T.blue, textDecoration: "underline" }}>HubSpot</Link> and Salesforce have powerful reporting — but they&rsquo;re built for enterprise sales motions, not the setter-closer model that dominates high-ticket. General-purpose dashboard tools like{" "}
-            <Link href="/compare/revphlo-vs-databox" style={{ color: T.blue, textDecoration: "underline" }}>Databox</Link> can visualize data, but they can&rsquo;t generate it. None of them connect the dots between a Fathom call recording, a GoHighLevel appointment, and a Stripe payment.
-          </p>
-          <p style={{ fontSize: 15, color: T.text2, lineHeight: 1.75 }}>
-            RevPhlo is purpose-built sales intelligence software for the teams that fall through those gaps — the ones running real sales operations on GoHighLevel and Stripe who need revenue tracking, post-booking analytics, and coaching insights without migrating their entire stack.
-          </p>
-        </div>
+          <section style={{ marginBottom: 48 }}>
+            <div className="protocol">
+              <span className="protocol__index">03</span>
+              <span className="protocol__eyebrow">What We Believe</span>
+              <span className="protocol__tick" aria-hidden="true" />
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
+              {[
+                {
+                  title: "Data should be automatic",
+                  desc: "If a human has to re-type it at 11 PM, it's already wrong. RevPhlo pulls data directly from source systems — no manual EOD forms or Google Sheets.",
+                },
+                {
+                  title: "Sales teams deserve real tools",
+                  desc: "A sorted spreadsheet column is not a leaderboard. A Slack message is not a report. Sales ops software should be connected, real-time, and reliable.",
+                },
+                {
+                  title: "Attribution matters more than activity",
+                  desc: "Call volume is noise. Revenue per source, cash collected by closer, and close rate by traffic channel — that's signal.",
+                },
+                {
+                  title: "The best tool is the one you already use",
+                  desc: "RevPhlo doesn't replace your CRM, your dialer, or your payment processor. It connects to them and gives you the reporting layer they're missing.",
+                },
+              ].map((item) => (
+                <div key={item.title} className="article-card" style={{ padding: "24px 26px" }}>
+                  <p style={{ fontFamily: "var(--font-display), Georgia, serif", fontSize: 18, fontWeight: 700, color: "var(--text-1)", marginBottom: 8 }}>
+                    {item.title}
+                  </p>
+                  <p style={{ fontSize: 14.5, color: "var(--text-2)", lineHeight: 1.65 }}>{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
-        {/* What we believe */}
-        <div style={{ marginBottom: 48 }}>
-          <h2 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 24, color: T.dark, marginBottom: 16, lineHeight: 1.3 }}>
-            What we believe
-          </h2>
-          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            {[
-              {
-                title: "Data should be automatic",
-                desc: "If a human has to type it, it's already wrong. RevPhlo pulls data directly from source systems — no manual entry, no EOD reports, no Google Forms.",
-              },
-              {
-                title: "Sales teams deserve real tools",
-                desc: "A sorted spreadsheet column is not a leaderboard. A Slack message is not a report. Sales operations software should work like the rest of your tech stack — connected, real-time, and reliable.",
-              },
-              {
-                title: "Attribution matters more than activity",
-                desc: "Call volume is noise. Revenue per source, cash collected by closer, and close rate by traffic channel — that's signal. RevPhlo tracks what actually drives revenue.",
-              },
-              {
-                title: "The best tool is the one you already use",
-                desc: "RevPhlo doesn't replace your CRM, your dialer, or your payment processor. It connects to them and gives you the reporting layer they're missing.",
-              },
-            ].map((item) => (
-              <div key={item.title} style={{ background: T.white, border: `1px solid ${T.border}`, borderRadius: 14, padding: "24px 28px" }}>
-                <p style={{ fontSize: 16, fontWeight: 600, color: T.dark, marginBottom: 6 }}>{item.title}</p>
-                <p style={{ fontSize: 14.5, color: T.text2, lineHeight: 1.65 }}>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* CTA */}
-        <div style={{ textAlign: "center", padding: "48px 0 0", borderTop: `1px solid ${T.border}` }}>
-          <p style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 26, color: T.dark, marginBottom: 12 }}>
-            Ready to see it in action?
-          </p>
-          <p style={{ fontSize: 15, color: T.text2, lineHeight: 1.65, marginBottom: 28 }}>
-            Try the interactive sandbox in 30 seconds or book a 20-minute diagnostic to walk through your team&rsquo;s numbers live.
-          </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
-            <Link
-              href="/demo"
-              style={{
-                display: "inline-block",
-                padding: "14px 28px",
-                borderRadius: 12,
-                background: T.blue,
-                color: T.white,
-                fontSize: 15,
-                fontWeight: 600,
-                textDecoration: "none",
-                boxShadow: "0 2px 10px rgba(51,97,255,0.2)",
-              }}
-            >
-              Try Interactive Demo &rarr;
-            </Link>
-            <Link
-              href="/#book"
-              style={{
-                display: "inline-block",
-                padding: "14px 28px",
-                borderRadius: 12,
-                background: T.white,
-                border: `1px solid ${T.border}`,
-                color: T.dark,
-                fontSize: 15,
-                fontWeight: 600,
-                textDecoration: "none",
-              }}
-            >
-              Book a 20-Min Diagnostic
-            </Link>
-          </div>
+          <section className="subpage-cta">
+            <h2 className="subpage-cta__title">Ready to see it in action?</h2>
+            <p className="subpage-cta__desc">
+              Try the interactive sandbox in 30 seconds or book a 20-minute diagnostic to walk through your team&rsquo;s numbers live.
+            </p>
+            <div className="subpage-cta__actions">
+              <Link href="/demo" className="btn btn--primary">
+                Try Interactive Demo
+                <Icon name="arrow-right" size={16} className="btn__arrow" />
+              </Link>
+              <Link href="/#book" className="btn btn--ghost">
+                Book a 20-Min Diagnostic
+              </Link>
+            </div>
+          </section>
         </div>
       </main>
 

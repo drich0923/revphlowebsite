@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { SubpageFooter, SubpageNav, T } from "../components/ArticleLayout";
+import { SubpageFooter, SubpageNav } from "../components/ArticleLayout";
+import { Icon } from "../components/Icons";
 import { breadcrumbSchema, pageMeta } from "../seo";
 
 export const metadata = pageMeta({
   title: "Compare RevPhlo | Sales Intelligence Comparisons",
   description:
-    "Compare RevPhlo against GoHighLevel reporting, HubSpot, Hyros, Cometly, Databox, and Google Sheets for high-ticket sales teams.",
+    "Compare RevPhlo against GoHighLevel reporting, HubSpot, Close CRM, Gong, Hyros, Cometly, Databox, and Google Sheets for high-ticket sales teams.",
   path: "/compare",
 });
 
@@ -62,7 +63,7 @@ const COMPARISONS = [
     slug: "revphlo-vs-databox",
     tag: "BI Dashboards",
     title: "RevPhlo vs Databox",
-    desc: "General-purpose DIY dashboard builders vs. pre-built high-ticket sales intelligence connected natively to GHL, Fathom, and Stripe.",
+    desc: "General-purpose DIY dashboard builders vs. pre-built high-ticket sales intelligence connected natively to your CRM, recordings, and payments.",
   },
   {
     slug: "revphlo-vs-spreadsheets",
@@ -79,76 +80,56 @@ export default function CompareHub() {
   ]);
 
   return (
-    <div style={{ background: T.bg, minHeight: "100vh", fontFamily: "var(--font-dm-sans), sans-serif" }}>
+    <div className="site subpage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
-      <style>{`
-        @media (max-width: 768px) {
-          .sub-nav-links a:not(:last-child) { display: none !important; }
-          .sub-nav-links { gap: 0 !important; }
-        }
-      `}</style>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SubpageNav />
 
-      <main style={{ maxWidth: 960, margin: "0 auto", padding: "64px 24px 96px" }}>
-        <p style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: 2.5, color: T.blue, fontWeight: 700, marginBottom: 14 }}>
-          Comparisons
-        </p>
-        <h1 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: "clamp(34px, 5vw, 48px)", lineHeight: 1.12, letterSpacing: -0.8, color: T.dark, marginBottom: 16 }}>
-          How RevPhlo Compares Across the High-Ticket Stack
-        </h1>
-        <p style={{ fontSize: 18, color: T.text2, lineHeight: 1.65, maxWidth: 660, marginBottom: 44 }}>
-          RevPhlo doesn&rsquo;t force you to rip out your CRM or ad tracker. See exactly where CRMs, ad trackers, BI tools, and spreadsheets stop — and what post-booking sales intelligence adds.
-        </p>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20, marginBottom: 56 }}>
-          {COMPARISONS.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/compare/${c.slug}`}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                background: T.white,
-                border: `1px solid ${T.border}`,
-                borderRadius: 16,
-                padding: "28px 28px",
-                textDecoration: "none",
-                boxShadow: "0 1px 3px rgba(0,0,0,0.03)",
-              }}
-            >
-              <div>
-                <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.4, color: T.blue, background: T.blueBg, padding: "4px 10px", borderRadius: 99, marginBottom: 14 }}>
-                  {c.tag}
-                </span>
-                <h2 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 22, color: T.dark, lineHeight: 1.25, marginBottom: 10 }}>
-                  {c.title}
-                </h2>
-                <p style={{ fontSize: 14.5, color: T.text2, lineHeight: 1.65 }}>{c.desc}</p>
-              </div>
-              <span style={{ display: "inline-block", marginTop: 18, fontSize: 14, fontWeight: 600, color: T.blue }}>
-                Read comparison &rarr;
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        <section style={{ background: T.dark, borderRadius: 16, padding: "40px 36px", textAlign: "center" }}>
-          <h2 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 28, color: T.white, marginBottom: 12 }}>
-            Want to see RevPhlo on real high-ticket data?
-          </h2>
-          <p style={{ fontSize: 15.5, color: "#9CA3AF", maxWidth: 540, margin: "0 auto 24px", lineHeight: 1.65 }}>
-            Explore our guided sandbox or read our <Link href="/blog/best-revenue-attribution-software-high-ticket-sales" style={{ color: "#93C5FD", textDecoration: "underline" }}>attribution buyer guide</Link> and <Link href="/blog/best-sales-reporting-tools-high-ticket-teams" style={{ color: "#93C5FD", textDecoration: "underline" }}>sales reporting buyer guide</Link>.
-          </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
-            <Link href="/demo" style={{ padding: "13px 28px", borderRadius: 12, background: T.blue, color: T.white, fontWeight: 600, fontSize: 15, textDecoration: "none" }}>
-              Try Interactive Demo &rarr;
-            </Link>
-            <Link href="/#book" style={{ padding: "13px 28px", borderRadius: 12, border: "1px solid rgba(255,255,255,0.2)", color: T.white, fontWeight: 600, fontSize: 15, textDecoration: "none" }}>
-              Book a 20-Min Diagnostic
-            </Link>
+      <main id="main" className="subpage__main">
+        <div className="subpage__hub">
+          <div className="protocol">
+            <span className="protocol__index">01</span>
+            <span className="protocol__eyebrow">Comparisons</span>
+            <span className="protocol__tick" aria-hidden="true" />
           </div>
-        </section>
+          <h1 className="subpage__hero-title">How RevPhlo Compares Across the High-Ticket Stack</h1>
+          <p className="subpage__hero-sub">
+            RevPhlo doesn&rsquo;t force you to rip out your CRM or ad tracker. See exactly where CRMs, ad trackers, BI tools, and spreadsheets stop — and what post-booking sales intelligence adds.
+          </p>
+
+          <div className="hub-grid">
+            {COMPARISONS.map((c) => (
+              <Link key={c.slug} href={`/compare/${c.slug}`} className="hub-card">
+                <div>
+                  <span className="hub-card__tag">{c.tag}</span>
+                  <h2 className="hub-card__title">{c.title}</h2>
+                  <p className="hub-card__desc">{c.desc}</p>
+                </div>
+                <span className="hub-card__cta">Read comparison &rarr;</span>
+              </Link>
+            ))}
+          </div>
+
+          <section className="subpage-cta">
+            <h2 className="subpage-cta__title">Want to see RevPhlo on real high-ticket data?</h2>
+            <p className="subpage-cta__desc">
+              Explore our guided sandbox or read our{" "}
+              <Link href="/blog/best-revenue-attribution-software-high-ticket-sales">attribution buyer guide</Link> and{" "}
+              <Link href="/blog/best-sales-reporting-tools-high-ticket-teams">sales reporting buyer guide</Link>.
+            </p>
+            <div className="subpage-cta__actions">
+              <Link href="/demo" className="btn btn--primary">
+                Try Interactive Demo
+                <Icon name="arrow-right" size={16} className="btn__arrow" />
+              </Link>
+              <Link href="/#book" className="btn btn--ghost">
+                Book a 20-Min Diagnostic
+              </Link>
+            </div>
+          </section>
+        </div>
       </main>
 
       <SubpageFooter />

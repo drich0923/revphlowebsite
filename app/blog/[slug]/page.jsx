@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts } from "../blog-data";
 import { AUTHOR_DYLAN, SITE_URL, breadcrumbSchema, pageUrl } from "../../seo";
-import { EditorialFigure, SubpageFooter, SubpageNav, T } from "../../components/ArticleLayout";
+import { EditorialFigure, SubpageFooter, SubpageNav } from "../../components/ArticleLayout";
+import { Icon } from "../../components/Icons";
 
 const POST_VISUALS = {
   "high-ticket-crm-dashboard": {
@@ -30,9 +31,9 @@ const POST_VISUALS = {
     alt: "Diagram showing true close rate formula (confirmed payments divided by held calls) versus inflated CRM stage close rate",
     caption: "True close rate excludes no-shows and counts only confirmed payments from Stripe or Whop.",
     moneyLinks: [
+      { href: "/tools/close-rate-calculator", tag: "Free Tool", label: "True Close Rate Calculator" },
       { href: "/features/revenue-attribution", tag: "Feature", label: "Revenue Attribution Software" },
       { href: "/compare/revphlo-vs-gohighlevel-reporting", tag: "Comparison", label: "RevPhlo vs GoHighLevel Reporting" },
-      { href: "/demo", tag: "Interactive Sandbox", label: "Explore Close Rate Tracking Live" },
     ],
   },
   "fathom-call-notes-to-gohighlevel": {
@@ -52,7 +53,7 @@ const POST_VISUALS = {
     moneyLinks: [
       { href: "/features/stripe-payment-matching", tag: "Feature", label: "Stripe Payment Matching" },
       { href: "/integrations/stripe", tag: "Integration", label: "Stripe Sales Attribution Integration" },
-      { href: "/features/revenue-attribution", tag: "Feature", label: "Call-to-Cash Revenue Attribution" },
+      { href: "/tools/closer-commission-calculator", tag: "Free Tool", label: "Closer Commission Calculator" },
     ],
   },
   "sales-leaderboard-for-closers": {
@@ -71,8 +72,8 @@ const POST_VISUALS = {
     caption: "Eliminate manual EOD forms by pulling call outcomes from Fathom and cash directly from Stripe.",
     moneyLinks: [
       { href: "/features/ai-call-notes", tag: "Feature", label: "Replace EODs with AI Call Notes" },
+      { href: "/tools/sales-funnel-leak-calculator", tag: "Free Tool", label: "Calculate Manual EOD Time Cost" },
       { href: "/compare/revphlo-vs-spreadsheets", tag: "Comparison", label: "RevPhlo vs Spreadsheets" },
-      { href: "/demo", tag: "Interactive Sandbox", label: "See Live Reporting in Action" },
     ],
   },
   "gohighlevel-reporting-gaps-sales-teams": {
@@ -140,9 +141,9 @@ const POST_VISUALS = {
     alt: "Setter versus closer KPI ownership chart separating booked calls and blended show rate from close rate and cash collected",
     caption: "Keep setter show-rate accountability separate from closer conversion metrics.",
     moneyLinks: [
+      { href: "/research/high-ticket-sales-benchmarks", tag: "2026 Study", label: "High-Ticket Benchmark Report" },
       { href: "/features/revenue-attribution", tag: "Feature", label: "Setter & Closer Attribution" },
       { href: "/features/sales-leaderboards", tag: "Feature", label: "Closer & Setter Leaderboards" },
-      { href: "/blog/best-sales-reporting-tools-high-ticket-teams", tag: "Buyer Guide", label: "7 Best Sales Reporting Tools" },
     ],
   },
   "why-your-close-rate-is-wrong": {
@@ -150,9 +151,9 @@ const POST_VISUALS = {
     alt: "Visual breakdown of the close rate denominator error when no-shows and uncollected CRM deals inflate or distort sales metrics",
     caption: "Fix your close rate denominator by isolating held calls and matching confirmed payments.",
     moneyLinks: [
+      { href: "/tools/close-rate-calculator", tag: "Free Tool", label: "True Close Rate Calculator" },
       { href: "/features/revenue-attribution", tag: "Feature", label: "Accurate Close Rate Tracking" },
       { href: "/features/stripe-payment-matching", tag: "Feature", label: "Verify Closes Against Stripe" },
-      { href: "/demo", tag: "Interactive Sandbox", label: "Explore Sample Dashboard" },
     ],
   },
   "coaching-closers-with-call-data": {
@@ -161,7 +162,7 @@ const POST_VISUALS = {
     caption: "Coach the exact objection patterns tied to lost high-ticket revenue instead of relying on gut feel.",
     moneyLinks: [
       { href: "/features/ai-call-coaching", tag: "Feature", label: "AI Sales Call Coaching" },
-      { href: "/features/ai-call-notes", tag: "Feature", label: "AI Post-Call Notes" },
+      { href: "/research/high-ticket-sales-benchmarks", tag: "2026 Study", label: "14,161-Call Coaching Benchmarks" },
       { href: "/integrations/zoom", tag: "Integration", label: "Zoom & Fathom Call Tracking" },
     ],
   },
@@ -180,8 +181,8 @@ const POST_VISUALS = {
     alt: "Metric breakdown showing how high-ticket no-shows drain closer calendar capacity, distort close rates, and leak monthly revenue",
     caption: "Tracking blended show rate separately exposes setter and funnel leaks before they burn closer calendars.",
     moneyLinks: [
+      { href: "/tools/sales-funnel-leak-calculator", tag: "Free Tool", label: "Calculate Your No-Show Leak" },
       { href: "/integrations/gohighlevel", tag: "Integration", label: "GoHighLevel Show-Rate Tracking" },
-      { href: "/integrations/zoom", tag: "Integration", label: "Zoom Call Attendance Tracking" },
       { href: "/features/revenue-attribution", tag: "Feature", label: "Attribution by Setter & Funnel" },
     ],
   },
@@ -233,23 +234,19 @@ function renderInline(text, keyBase) {
       const cleanHref = href.startsWith(SITE_URL) ? href.slice(SITE_URL.length) || "/" : href;
       if (isInternal) {
         nodes.push(
-          <Link key={key} href={cleanHref} style={{ color: T.blue, textDecoration: "underline" }}>
+          <Link key={key} href={cleanHref}>
             {match[1]}
           </Link>
         );
       } else {
         nodes.push(
-          <a key={key} href={href} target="_blank" rel="noopener" style={{ color: T.blue, textDecoration: "underline" }}>
+          <a key={key} href={href} target="_blank" rel="noopener">
             {match[1]}
           </a>
         );
       }
     } else if (match[3] !== undefined) {
-      nodes.push(
-        <strong key={key} style={{ color: T.dark }}>
-          {renderInline(match[3], key)}
-        </strong>
-      );
+      nodes.push(<strong key={key}>{renderInline(match[3], key)}</strong>);
     } else {
       nodes.push(<em key={key}>{match[4]}</em>);
     }
@@ -264,11 +261,7 @@ function renderRichText(text, keyBase) {
     const parts = (text || "").split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
     return parts.map((part, j) => {
       if (part.startsWith("**") && part.endsWith("**")) {
-        return (
-          <strong key={`${keyBase}-${j}`} style={{ color: T.dark }}>
-            {part.slice(2, -2)}
-          </strong>
-        );
+        return <strong key={`${keyBase}-${j}`}>{part.slice(2, -2)}</strong>;
       }
       if (part.startsWith("*") && part.endsWith("*") && !part.startsWith("**")) {
         return <em key={`${keyBase}-${j}`}>{part.slice(1, -1)}</em>;
@@ -283,11 +276,9 @@ function renderList(lines, i, ordered) {
   const items = lines.map((line) => line.trim().replace(ordered ? /^\d+\.\s+/ : /^\*\s+/, ""));
   const Tag = ordered ? "ol" : "ul";
   return (
-    <Tag key={i} style={{ fontSize: 16, color: T.text2, lineHeight: 1.8, margin: "0 0 20px", paddingLeft: 24 }}>
+    <Tag key={i}>
       {items.map((item, j) => (
-        <li key={j} style={{ marginBottom: 8 }}>
-          {renderInline(item, `${i}-${j}`)}
-        </li>
+        <li key={j}>{renderInline(item, `${i}-${j}`)}</li>
       ))}
     </Tag>
   );
@@ -300,39 +291,11 @@ function renderContent(content) {
     if (!trimmed) return null;
 
     if (trimmed.startsWith("### ")) {
-      return (
-        <h3
-          key={i}
-          style={{
-            fontFamily: "var(--font-dm-serif), Georgia, serif",
-            fontSize: 22,
-            color: T.dark,
-            lineHeight: 1.35,
-            marginTop: 32,
-            marginBottom: 12,
-          }}
-        >
-          {trimmed.slice(4)}
-        </h3>
-      );
+      return <h3 key={i}>{trimmed.slice(4)}</h3>;
     }
 
     if (trimmed.startsWith("## ")) {
-      return (
-        <h2
-          key={i}
-          style={{
-            fontFamily: "var(--font-dm-serif), Georgia, serif",
-            fontSize: 28,
-            color: T.dark,
-            lineHeight: 1.3,
-            marginTop: 44,
-            marginBottom: 16,
-          }}
-        >
-          {trimmed.slice(3)}
-        </h2>
-      );
+      return <h2 key={i}>{trimmed.slice(3)}</h2>;
     }
 
     const lines = trimmed
@@ -345,39 +308,18 @@ function renderContent(content) {
     const boldMatch = trimmed.match(/^\*\*(.+?)\*\*\s*(.*)$/);
     if (boldMatch) {
       return (
-        <p key={i} style={{ fontSize: 16, color: T.text2, lineHeight: 1.8, marginBottom: 20 }}>
-          <strong style={{ color: T.dark }}>
-            {boldMatch[1].includes("](") ? renderInline(boldMatch[1], `${i}-lead`) : boldMatch[1]}
-          </strong>{" "}
+        <p key={i}>
+          <strong>{boldMatch[1].includes("](") ? renderInline(boldMatch[1], `${i}-lead`) : boldMatch[1]}</strong>{" "}
           {boldMatch[2].includes("](") ? renderInline(boldMatch[2], `${i}-rest`) : boldMatch[2]}
         </p>
       );
     }
 
     if (trimmed.startsWith('"') || trimmed.startsWith("\u201C")) {
-      return (
-        <blockquote
-          key={i}
-          style={{
-            borderLeft: `3px solid ${T.blue}`,
-            paddingLeft: 20,
-            margin: "24px 0",
-            fontStyle: "italic",
-            fontSize: 16,
-            color: T.text2,
-            lineHeight: 1.8,
-          }}
-        >
-          {trimmed}
-        </blockquote>
-      );
+      return <blockquote key={i}>{trimmed}</blockquote>;
     }
 
-    return (
-      <p key={i} style={{ fontSize: 16, color: T.text2, lineHeight: 1.8, marginBottom: 20 }}>
-        {renderRichText(trimmed, `p-${i}`)}
-      </p>
-    );
+    return <p key={i}>{renderRichText(trimmed, `p-${i}`)}</p>;
   });
 }
 
@@ -467,203 +409,91 @@ export default function BlogPost({ params }) {
     : null;
 
   return (
-    <div style={{ background: T.bg, minHeight: "100vh", fontFamily: "var(--font-dm-sans), sans-serif" }}>
+    <div className="site subpage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       {faqSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} /> : null}
-      <style>{`
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        .related-card { transition: transform 0.25s ease, box-shadow 0.25s ease; text-decoration: none; color: inherit; }
-        .related-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
-        @media (max-width: 768px) {
-          .sub-nav-links a:not(:last-child) { display: none !important; }
-          .sub-nav-links { gap: 0 !important; }
-        }
-      `}</style>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
 
       <SubpageNav />
 
-      <main style={{ maxWidth: 760, margin: "0 auto", padding: "56px 24px 60px" }}>
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" style={{ fontSize: 13, color: T.text3, marginBottom: 24 }}>
-          <Link href="/" style={{ color: T.text3, textDecoration: "none" }}>Home</Link>
-          {" / "}
-          <Link href="/blog" style={{ color: T.text3, textDecoration: "none" }}>Blog</Link>
-          {" / "}
-          <span style={{ color: T.text2 }}>{post.category}</span>
-        </nav>
+      <main id="main" className="subpage__main">
+        <div className="article-body article-wrap">
+          <div className="article-card">
+            <nav aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              {" / "}
+              <Link href="/blog">Blog</Link>
+              {" / "}
+              <span>{post.category}</span>
+            </nav>
 
-        {/* Meta */}
-        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
-          <span
-            style={{
-              fontSize: 12,
-              fontWeight: 600,
-              color: T.blue,
-              background: T.blueBg,
-              border: `1px solid ${T.blueBorder}`,
-              padding: "4px 12px",
-              borderRadius: 100,
-            }}
-          >
-            {post.category}
-          </span>
-          <span style={{ fontSize: 13, color: T.text3 }}>{post.readTime}</span>
-          <span style={{ fontSize: 13, color: T.text3 }}>{post.date}</span>
-          <span style={{ fontSize: 13, color: T.text3 }}>
-            By <Link href="/about" style={{ color: T.text2, textDecoration: "underline" }}>Dylan Rich</Link>
-          </span>
-        </div>
+            <div className="hub-card__meta" style={{ marginBottom: 20 }}>
+              <span className="hub-card__tag" style={{ marginBottom: 0 }}>
+                {post.category}
+              </span>
+              <span className="hub-card__meta-text">{post.readTime}</span>
+              <span className="hub-card__meta-text">{post.date}</span>
+              <span className="hub-card__meta-text">
+                By <Link href="/about">Dylan Rich</Link>
+              </span>
+            </div>
 
-        {/* Title */}
-        <h1
-          style={{
-            fontFamily: "var(--font-dm-serif), Georgia, serif",
-            fontSize: "clamp(32px,4.5vw,46px)",
-            lineHeight: 1.15,
-            letterSpacing: -0.5,
-            color: T.dark,
-            marginBottom: 28,
-          }}
-        >
-          {post.title}
-        </h1>
+            <h1>{post.title}</h1>
 
-        {/* Editorial Visual */}
-        <EditorialFigure src={visual.src} alt={visual.alt} caption={visual.caption} />
+            <EditorialFigure src={visual.src} alt={visual.alt} caption={visual.caption} />
 
-        {/* Content */}
-        <article>{renderContent(post.content)}</article>
+            <article>{renderContent(post.content)}</article>
+          </div>
 
-        {/* Contextual Product & Money Page Links */}
-        {visual.moneyLinks?.length ? (
-          <section
-            aria-label="Explore related RevPhlo capabilities"
-            style={{
-              marginTop: 44,
-              background: T.white,
-              border: `1px solid ${T.border}`,
-              borderRadius: 16,
-              padding: "28px 28px",
-            }}
-          >
-            <p style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: 2, color: T.blue, fontWeight: 700, marginBottom: 14 }}>
-              Put This Into Practice With RevPhlo
+          {visual.moneyLinks?.length ? (
+            <section aria-label="Explore related RevPhlo capabilities" className="related-box">
+              <p className="related-box__eyebrow">Put This Into Practice With RevPhlo</p>
+              <div className="related-box__grid">
+                {visual.moneyLinks.map((m) => (
+                  <Link key={m.href} href={m.href} className="related-tile">
+                    <span className="related-tile__tag">{m.tag}</span>
+                    <span className="related-tile__label">{m.label} &rarr;</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <section className="subpage-cta" style={{ marginTop: 28 }}>
+            <h2 className="subpage-cta__title" style={{ marginTop: 0 }}>
+              See what RevPhlo can do for your team
+            </h2>
+            <p className="subpage-cta__desc">
+              Replace spreadsheets, EOD forms, and guesswork with real-time post-booking sales intelligence.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 14 }}>
-              {visual.moneyLinks.map((m) => (
-                <Link
-                  key={m.href}
-                  href={m.href}
-                  className="related-card"
-                  style={{
-                    display: "block",
-                    background: "#FAFBFC",
-                    border: `1px solid ${T.border}`,
-                    borderRadius: 12,
-                    padding: "16px 18px",
-                  }}
-                >
-                  <span style={{ fontSize: 11, fontWeight: 700, color: T.blue, textTransform: "uppercase", letterSpacing: 1 }}>
-                    {m.tag}
-                  </span>
-                  <p style={{ fontSize: 15, fontWeight: 600, color: T.dark, lineHeight: 1.35, marginTop: 6 }}>
-                    {m.label} &rarr;
-                  </p>
-                </Link>
-              ))}
+            <div className="subpage-cta__actions">
+              <Link href="/demo" className="btn btn--primary" style={{ textDecoration: "none", color: "#fff" }}>
+                Try Interactive Demo
+                <Icon name="arrow-right" size={16} className="btn__arrow" />
+              </Link>
+              <Link href="/#book" className="btn btn--ghost" style={{ textDecoration: "none", color: "var(--text-1)" }}>
+                Book a 20-Min Diagnostic
+              </Link>
             </div>
           </section>
-        ) : null}
 
-        {/* CTA */}
-        <div
-          style={{
-            background: T.dark,
-            borderRadius: 16,
-            padding: "44px 36px",
-            textAlign: "center",
-            marginTop: 44,
-            border: "1px solid rgba(255,255,255,0.06)",
-          }}
-        >
-          <p style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 26, color: T.white, marginBottom: 12, lineHeight: 1.3 }}>
-            See what RevPhlo can do for your team
-          </p>
-          <p style={{ fontSize: 15, color: "#9CA3AF", marginBottom: 26, lineHeight: 1.6 }}>
-            Replace spreadsheets, EOD forms, and guesswork with real-time post-booking sales intelligence.
-          </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
-            <Link
-              href="/demo"
-              style={{
-                display: "inline-block",
-                padding: "13px 28px",
-                borderRadius: 12,
-                background: T.blue,
-                color: T.white,
-                fontSize: 15,
-                fontWeight: 600,
-                textDecoration: "none",
-                boxShadow: "0 2px 10px rgba(51,97,255,0.3)",
-              }}
-            >
-              Try Interactive Demo &rarr;
-            </Link>
-            <Link
-              href="/#book"
-              style={{
-                display: "inline-block",
-                padding: "13px 28px",
-                borderRadius: 12,
-                border: "1px solid rgba(255,255,255,0.2)",
-                color: T.white,
-                fontSize: 15,
-                fontWeight: 600,
-                textDecoration: "none",
-              }}
-            >
-              Book a 20-Min Diagnostic
-            </Link>
-          </div>
+          {related.length > 0 && (
+            <aside aria-label="Keep reading" className="related-box">
+              <p className="related-box__eyebrow">Keep Reading</p>
+              <div className="related-box__grid">
+                {related.map((r) => (
+                  <Link href={`/blog/${r.slug}`} key={r.slug} className="related-tile">
+                    <span className="related-tile__tag">{r.category}</span>
+                    <span className="related-tile__label">{r.title}</span>
+                  </Link>
+                ))}
+              </div>
+            </aside>
+          )}
         </div>
-
-        {/* Related posts (3 topically + rotationally distributed to eliminate near-orphans) */}
-        {related.length > 0 && (
-          <div style={{ marginTop: 56 }}>
-            <p style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: 2.5, color: T.blue, fontWeight: 600, marginBottom: 18 }}>
-              Keep Reading
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 18 }}>
-              {related.map((r) => (
-                <Link href={`/blog/${r.slug}`} key={r.slug} className="related-card">
-                  <div
-                    style={{
-                      background: T.white,
-                      border: `1px solid ${T.border}`,
-                      borderRadius: 14,
-                      padding: "22px 22px",
-                      height: "100%",
-                    }}
-                  >
-                    <span style={{ fontSize: 11, fontWeight: 600, color: T.blue }}>{r.category}</span>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-dm-serif), Georgia, serif",
-                        fontSize: 17,
-                        color: T.dark,
-                        lineHeight: 1.35,
-                        marginTop: 8,
-                      }}
-                    >
-                      {r.title}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
       </main>
 
       <SubpageFooter />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { posts } from "./blog-data";
-import { SubpageNav, SubpageFooter, T } from "../components/ArticleLayout";
+import { SubpageNav, SubpageFooter } from "../components/ArticleLayout";
 import { breadcrumbSchema } from "../seo";
 
 const FEATURED_GUIDES = [
@@ -25,11 +25,11 @@ const FEATURED_GUIDES = [
 ];
 
 const QUICK_HUBS = [
-  { href: "/features/revenue-attribution", tag: "Feature", label: "Revenue Attribution Software" },
-  { href: "/features/ai-call-notes", tag: "Feature", label: "AI Post-Call Notes" },
-  { href: "/features/stripe-payment-matching", tag: "Feature", label: "Stripe Payment Matching" },
-  { href: "/integrations/gohighlevel", tag: "Integration", label: "GoHighLevel Integration" },
-  { href: "/compare", tag: "Comparisons", label: "RevPhlo vs GHL, Hyros, HubSpot & More" },
+  { href: "/research/high-ticket-sales-benchmarks", tag: "2026 Study", label: "High-Ticket Benchmarks" },
+  { href: "/tools", tag: "Free Tools", label: "Sales Calculators" },
+  { href: "/features/revenue-attribution", tag: "Feature", label: "Revenue Attribution" },
+  { href: "/integrations", tag: "Stack", label: "All 13 Integrations" },
+  { href: "/compare", tag: "Compare", label: "RevPhlo Comparisons" },
 ];
 
 export default function Blog() {
@@ -40,121 +40,56 @@ export default function Blog() {
   ]);
 
   return (
-    <div style={{ background: T.bg, minHeight: "100vh", fontFamily: "var(--font-dm-sans), sans-serif" }}>
+    <div className="site subpage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
-      <style>{`
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        .blog-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-        .blog-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.07); }
-        .blog-card-link { text-decoration: none; color: inherit; }
-        .blog-card-link:hover .blog-title { color: ${T.blue}; }
-        .blog-title { transition: color 0.2s ease; }
-        @media (max-width: 768px) {
-          .sub-nav-links a:not(:last-child) { display: none !important; }
-          .sub-nav-links { gap: 0 !important; }
-        }
-      `}</style>
-
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SubpageNav />
 
-      <main style={{ maxWidth: 860, margin: "0 auto", padding: "64px 24px 96px" }}>
-        <p style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: 2.5, color: T.blue, fontWeight: 600, marginBottom: 14 }}>
-          Blog &amp; Guides
-        </p>
-        <h1
-          style={{
-            fontFamily: "var(--font-dm-serif), Georgia, serif",
-            fontSize: "clamp(36px,5vw,50px)",
-            lineHeight: 1.12,
-            letterSpacing: -1,
-            color: T.dark,
-            marginBottom: 14,
-          }}
-        >
-          Sales Intelligence Insights
-        </h1>
-        <p style={{ fontSize: 18, color: T.text2, lineHeight: 1.65, maxWidth: 620, marginBottom: 36 }}>
-          Practical guides on sales analytics, call-to-cash revenue attribution, AI post-call notes, closer leaderboards, and replacing manual reporting.
-        </p>
+      <main id="main" className="subpage__main">
+        <div className="subpage__hub subpage__hub--narrow">
+          <div className="protocol">
+            <span className="protocol__index">01</span>
+            <span className="protocol__eyebrow">Blog &amp; Guides</span>
+            <span className="protocol__tick" aria-hidden="true" />
+          </div>
+          <h1 className="subpage__hero-title">Sales Intelligence Insights</h1>
+          <p className="subpage__hero-sub">
+            Practical guides on sales analytics, call-to-cash revenue attribution, AI post-call notes, closer leaderboards, and replacing manual reporting.
+          </p>
 
-        {/* Product & Comparison Hubs */}
-        <section
-          aria-label="Explore product and comparison pages"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-            gap: 12,
-            marginBottom: 48,
-          }}
-        >
-          {QUICK_HUBS.map((hub) => (
-            <Link
-              key={hub.href}
-              href={hub.href}
-              style={{
-                background: T.white,
-                border: `1px solid ${T.border}`,
-                borderRadius: 12,
-                padding: "14px 16px",
-                textDecoration: "none",
-              }}
-            >
-              <span style={{ display: "block", fontSize: 10.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.2, color: T.blue }}>
-                {hub.tag}
-              </span>
-              <span style={{ display: "block", fontSize: 13.5, fontWeight: 600, color: T.dark, marginTop: 4, lineHeight: 1.35 }}>
-                {hub.label}
-              </span>
-            </Link>
-          ))}
-        </section>
+          <section aria-label="Explore product and comparison pages" className="hub-grid hub-grid--compact">
+            {QUICK_HUBS.map((hub) => (
+              <Link key={hub.href} href={hub.href} className="hub-card hub-card--compact">
+                <span className="related-tile__tag">{hub.tag}</span>
+                <span className="related-tile__label" style={{ fontSize: 14.5 }}>
+                  {hub.label}
+                </span>
+              </Link>
+            ))}
+          </section>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          {allPosts.map((post) => (
-            <Link href={`/blog/${post.slug}`} key={post.slug} className="blog-card-link">
-              <article
-                className="blog-card"
-                style={{
-                  background: T.white,
-                  border: `1px solid ${T.border}`,
-                  borderRadius: 16,
-                  padding: "32px 36px",
-                  boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
-                  <span
-                    style={{
-                      fontSize: 12,
-                      fontWeight: 600,
-                      color: T.blue,
-                      background: T.blueBg,
-                      border: `1px solid ${T.blueBorder}`,
-                      padding: "4px 12px",
-                      borderRadius: 100,
-                    }}
-                  >
-                    {post.category}
-                  </span>
-                  <span style={{ fontSize: 13, color: T.text3 }}>{post.readTime}</span>
-                  {post.date ? <span style={{ fontSize: 13, color: T.text3 }}>{post.date}</span> : null}
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            {allPosts.map((post) => (
+              <Link href={`/blog/${post.slug}`} key={post.slug} className="hub-card">
+                <div>
+                  <div className="hub-card__meta">
+                    <span className="hub-card__tag" style={{ marginBottom: 0 }}>
+                      {post.category}
+                    </span>
+                    <span className="hub-card__meta-text">{post.readTime}</span>
+                    {post.date ? <span className="hub-card__meta-text">{post.date}</span> : null}
+                  </div>
+                  <h2 className="hub-card__title" style={{ fontSize: 24 }}>
+                    {post.title}
+                  </h2>
+                  <p className="hub-card__desc">{post.description}</p>
                 </div>
-                <h2
-                  className="blog-title"
-                  style={{
-                    fontFamily: "var(--font-dm-serif), Georgia, serif",
-                    fontSize: 24,
-                    lineHeight: 1.3,
-                    color: T.dark,
-                    marginBottom: 10,
-                  }}
-                >
-                  {post.title}
-                </h2>
-                <p style={{ fontSize: 15, color: T.text2, lineHeight: 1.65 }}>{post.description}</p>
-              </article>
-            </Link>
-          ))}
+                <span className="hub-card__cta">Read guide &rarr;</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </main>
 

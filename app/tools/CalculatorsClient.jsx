@@ -3,74 +3,23 @@
 import { useState } from "react";
 import Link from "next/link";
 
-const box = {
-  background: "#FFFFFF",
-  border: "1px solid #E5E7EB",
-  borderRadius: 16,
-  padding: "28px 28px",
-  margin: "24px 0 36px",
-  boxShadow: "0 4px 18px rgba(15,17,23,0.04)",
-};
-
-const grid2 = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-  gap: 18,
-  marginBottom: 24,
-};
-
-const labelStyle = {
-  display: "block",
-  fontSize: 13,
-  fontWeight: 600,
-  color: "#374151",
-  marginBottom: 6,
-};
-
-const inputStyle = {
-  width: "100%",
-  padding: "10px 12px",
-  borderRadius: 10,
-  border: "1px solid #D1D5DB",
-  fontSize: 15,
-  color: "#111827",
-  background: "#F9FAFB",
-  boxSizing: "border-box",
-};
-
-const statGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-  gap: 14,
-  marginTop: 18,
-};
-
 function fmtMoney(n) {
   return "$" + Math.round(n || 0).toLocaleString("en-US");
 }
 
-function StatCard({ label, value, sub, highlight = false }) {
+function StatCard({ label, value, sub, highlight = false, tone = "default" }) {
+  const valueClass =
+    tone === "money"
+      ? "calc-stat__value calc-stat__value--money"
+      : tone === "loss"
+        ? "calc-stat__value calc-stat__value--loss"
+        : "calc-stat__value";
+
   return (
-    <div
-      style={{
-        background: highlight ? "#0F1117" : "#F8FAFC",
-        color: highlight ? "#FFFFFF" : "#111827",
-        border: highlight ? "1px solid #1E293B" : "1px solid #E5E7EB",
-        borderRadius: 12,
-        padding: "16px 16px",
-      }}
-    >
-      <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, color: highlight ? "#93C5FD" : "#6B7280", marginBottom: 6 }}>
-        {label}
-      </div>
-      <div style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 28, lineHeight: 1.1 }}>
-        {value}
-      </div>
-      {sub ? (
-        <div style={{ fontSize: 12.5, color: highlight ? "#CBD5E1" : "#6B7280", marginTop: 6, lineHeight: 1.4 }}>
-          {sub}
-        </div>
-      ) : null}
+    <div className={`calc-stat ${highlight ? "calc-stat--highlight" : ""}`}>
+      <div className="calc-stat__label">{label}</div>
+      <div className={valueClass}>{value}</div>
+      {sub ? <div className="calc-stat__sub">{sub}</div> : null}
     </div>
   );
 }
@@ -93,41 +42,86 @@ export function CloseRateCalculator() {
   const cashPerShow = safeShows > 0 ? totalCash / safeShows : 0;
   const cashPerBooked = totalCash / safeBooked;
 
-  // Lift scenarios (+5 pts show rate OR +5 pts close rate)
   const liftShowCash = safeBooked * 0.05 * (trueCloseRate / 100) * safeAvgCash;
   const liftCloseCash = safeShows * 0.05 * safeAvgCash;
 
   return (
-    <div style={box}>
-      <div style={grid2}>
+    <div className="calc-panel">
+      <div className="calc-panel__bar">
+        <span className="calc-panel__status">
+          <span className="live-dot" aria-hidden="true" />
+          Live Show &amp; Close Model
+        </span>
+        <span className="calc-panel__badge">2026 Benchmarks</span>
+      </div>
+
+      <div className="calc-inputs">
         <div>
-          <label style={labelStyle} htmlFor="calc-booked">Booked Calls (Monthly)</label>
-          <input id="calc-booked" type="number" min="1" value={booked} onChange={(e) => setBooked(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="calc-booked">
+            Booked Calls (Monthly)
+          </label>
+          <input
+            id="calc-booked"
+            type="number"
+            min="1"
+            value={booked}
+            onChange={(e) => setBooked(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="calc-shows">Held Calls / Shows</label>
-          <input id="calc-shows" type="number" min="0" value={shows} onChange={(e) => setShows(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="calc-shows">
+            Held Calls / Shows
+          </label>
+          <input
+            id="calc-shows"
+            type="number"
+            min="0"
+            value={shows}
+            onChange={(e) => setShows(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="calc-closes">Confirmed Paid Closes</label>
-          <input id="calc-closes" type="number" min="0" value={closes} onChange={(e) => setCloses(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="calc-closes">
+            Confirmed Paid Closes
+          </label>
+          <input
+            id="calc-closes"
+            type="number"
+            min="0"
+            value={closes}
+            onChange={(e) => setCloses(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="calc-avgcash">Avg Cash Collected / Close ($)</label>
-          <input id="calc-avgcash" type="number" min="0" step="250" value={avgCash} onChange={(e) => setAvgCash(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="calc-avgcash">
+            Avg Cash Collected / Close ($)
+          </label>
+          <input
+            id="calc-avgcash"
+            type="number"
+            min="0"
+            step="250"
+            value={avgCash}
+            onChange={(e) => setAvgCash(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
       </div>
 
-      <div style={statGrid}>
+      <div className="calc-stats">
         <StatCard
           label="Show Rate"
           value={`${showRate.toFixed(1)}%`}
           sub={showRate >= 54.1 ? "Above 2026 median (54.1%)" : "Below 2026 median (54.1%)"}
+          tone={showRate >= 54.1 ? "money" : "loss"}
         />
         <StatCard
           label="True Close Rate"
           value={`${trueCloseRate.toFixed(1)}%`}
-          sub={`Payments ÷ held shows (2026 median: 23.4%)`}
+          sub="Payments ÷ held shows (median: 23.4%)"
           highlight
         />
         <StatCard
@@ -138,21 +132,23 @@ export function CloseRateCalculator() {
         <StatCard
           label="Cash Per Show"
           value={fmtMoney(cashPerShow)}
-          sub={`2026 median: $1,234 · P75: $2,155`}
+          sub="2026 median: $1,234 · P75: $2,155"
+          tone="money"
         />
         <StatCard
           label="Cash Per Booked Call"
           value={fmtMoney(cashPerBooked)}
           sub={`Total collected: ${fmtMoney(totalCash)}/mo`}
+          tone="money"
         />
       </div>
 
-      <div style={{ marginTop: 22, padding: "18px 20px", borderRadius: 12, background: "rgba(51,97,255,0.06)", border: "1px solid rgba(51,97,255,0.16)" }}>
-        <p style={{ margin: 0, fontSize: 14.5, color: "#111827", lineHeight: 1.6 }}>
+      <div className="calc-callout">
+        <p>
           <strong>Impact of a +5 point improvement:</strong> Lifting show rate by +5 points adds{" "}
           <strong>{fmtMoney(liftShowCash)}/mo</strong> ({fmtMoney(liftShowCash * 12)}/yr). Lifting true close rate by +5 points adds{" "}
           <strong>{fmtMoney(liftCloseCash)}/mo</strong> ({fmtMoney(liftCloseCash * 12)}/yr) on the exact same ad spend.{" "}
-          <Link href="/demo" style={{ color: "#3361FF", fontWeight: 600 }}>Track these automatically in RevPhlo &rarr;</Link>
+          <Link href="/demo">Track these automatically in RevPhlo &rarr;</Link>
         </p>
       </div>
     </div>
@@ -185,38 +181,118 @@ export function CommissionCalculator() {
   const overpaymentAvoided = Math.max(0, payoutOnSigned - payoutOnNetCollected);
 
   return (
-    <div style={box}>
-      <div style={grid2}>
+    <div className="calc-panel">
+      <div className="calc-panel__bar">
+        <span className="calc-panel__status">
+          <span className="live-dot" aria-hidden="true" />
+          Collected-Cash Payout Model
+        </span>
+        <span className="calc-panel__badge">Closer + Setter Splits</span>
+      </div>
+
+      <div className="calc-inputs">
         <div>
-          <label style={labelStyle} htmlFor="comm-contracted">Monthly Contracted Sales ($)</label>
-          <input id="comm-contracted" type="number" min="0" step="5000" value={contracted} onChange={(e) => setContracted(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="comm-contracted">
+            Monthly Contracted Sales ($)
+          </label>
+          <input
+            id="comm-contracted"
+            type="number"
+            min="0"
+            step="5000"
+            value={contracted}
+            onChange={(e) => setContracted(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="comm-pif">Pay-in-Full Share (%)</label>
-          <input id="comm-pif" type="number" min="0" max="100" value={pifPct} onChange={(e) => setPifPct(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="comm-pif">
+            Pay-in-Full Share (%)
+          </label>
+          <input
+            id="comm-pif"
+            type="number"
+            min="0"
+            max="100"
+            value={pifPct}
+            onChange={(e) => setPifPct(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="comm-dep">Split-Pay Initial Deposit (%)</label>
-          <input id="comm-dep" type="number" min="0" max="100" value={depositPct} onChange={(e) => setDepositPct(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="comm-dep">
+            Split-Pay Initial Deposit (%)
+          </label>
+          <input
+            id="comm-dep"
+            type="number"
+            min="0"
+            max="100"
+            value={depositPct}
+            onChange={(e) => setDepositPct(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="comm-loss">Failed Rebill + Refund Rate (%)</label>
-          <input id="comm-loss" type="number" min="0" max="100" value={defaultRefundPct} onChange={(e) => setDefaultRefundPct(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="comm-loss">
+            Failed Rebill + Refund Rate (%)
+          </label>
+          <input
+            id="comm-loss"
+            type="number"
+            min="0"
+            max="100"
+            value={defaultRefundPct}
+            onChange={(e) => setDefaultRefundPct(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="comm-closer">Closer Commission (%)</label>
-          <input id="comm-closer" type="number" min="0" max="50" step="0.5" value={closerPct} onChange={(e) => setCloserPct(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="comm-closer">
+            Closer Commission (%)
+          </label>
+          <input
+            id="comm-closer"
+            type="number"
+            min="0"
+            max="50"
+            step="0.5"
+            value={closerPct}
+            onChange={(e) => setCloserPct(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="comm-setter">Setter Commission (%)</label>
-          <input id="comm-setter" type="number" min="0" max="50" step="0.5" value={setterPct} onChange={(e) => setSetterPct(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="comm-setter">
+            Setter Commission (%)
+          </label>
+          <input
+            id="comm-setter"
+            type="number"
+            min="0"
+            max="50"
+            step="0.5"
+            value={setterPct}
+            onChange={(e) => setSetterPct(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
       </div>
 
-      <div style={statGrid}>
-        <StatCard label="Initial Cash Collected" value={fmtMoney(initialCash)} sub="Day-1 cash hitting Stripe / Whop" />
-        <StatCard label="Net Collected Revenue" value={fmtMoney(netCollected)} sub={`After ${defaultRefundPct}% defaults & refunds`} />
-        <StatCard label="Payout on Signed Deals" value={fmtMoney(payoutOnSigned)} sub="High risk — pays on phantom cash" />
+      <div className="calc-stats">
+        <StatCard label="Initial Cash Collected" value={fmtMoney(initialCash)} sub="Day-1 cash hitting your processor" />
+        <StatCard
+          label="Net Collected Revenue"
+          value={fmtMoney(netCollected)}
+          sub={`After ${defaultRefundPct}% defaults & refunds`}
+          tone="money"
+        />
+        <StatCard
+          label="Payout on Signed Deals"
+          value={fmtMoney(payoutOnSigned)}
+          sub="High risk — pays on phantom cash"
+          tone="loss"
+        />
         <StatCard
           label="Payout on Net Cash"
           value={fmtMoney(payoutOnNetCollected)}
@@ -227,14 +303,15 @@ export function CommissionCalculator() {
           label="Overpayment Avoided"
           value={fmtMoney(overpaymentAvoided)}
           sub={`${fmtMoney(overpaymentAvoided * 12)}/yr saved vs. signed-deal comp`}
+          tone="money"
         />
       </div>
 
-      <div style={{ marginTop: 22, padding: "18px 20px", borderRadius: 12, background: "rgba(51,97,255,0.06)", border: "1px solid rgba(51,97,255,0.16)" }}>
-        <p style={{ margin: 0, fontSize: 14.5, color: "#111827", lineHeight: 1.6 }}>
-          <strong>Why spreadsheets miss this:</strong> Paying commissions from CRM &ldquo;Closed Won&rdquo; instead of matched Stripe, Whop, or Fanbasis cash leaks{" "}
+      <div className="calc-callout">
+        <p>
+          <strong>Why spreadsheets miss this:</strong> Paying commissions from CRM &ldquo;Closed Won&rdquo; instead of matched payment processor cash leaks{" "}
           <strong>{fmtMoney(overpaymentAvoided)}/month</strong> on failed rebills and refunds.{" "}
-          <Link href="/features/stripe-payment-matching" style={{ color: "#3361FF", fontWeight: 600 }}>Automate payment matching in RevPhlo &rarr;</Link>
+          <Link href="/features/stripe-payment-matching">Automate payment matching in RevPhlo &rarr;</Link>
         </p>
       </div>
     </div>
@@ -265,64 +342,147 @@ export function FunnelLeakCalculator() {
   const heldCalls = bookedCalls * sPct;
   const currentCash = heldCalls * clPct * cash;
 
-  // Leak 1: Lifting lead contact coverage from current to 85%
   const targetContact = Math.max(cPct, 0.85);
   const uncalledLeadLeak = safeLeads * (targetContact - cPct) * bPct * sPct * clPct * cash;
 
-  // Leak 2: Lifting show rate toward top-quartile 67%
   const targetShow = Math.max(sPct, 0.67);
   const noShowLeak = bookedCalls * (targetShow - sPct) * clPct * cash;
 
-  // Leak 3: Monthly rep hours burned on manual EOD reporting (22 selling days)
   const eodHoursMonth = (reps * mins * 22) / 60;
   const totalRecoverable = uncalledLeadLeak + noShowLeak;
 
   return (
-    <div style={box}>
-      <div style={grid2}>
+    <div className="calc-panel">
+      <div className="calc-panel__bar">
+        <span className="calc-panel__status">
+          <span className="live-dot" aria-hidden="true" />
+          Pipeline Leak Diagnostic
+        </span>
+        <span className="calc-panel__badge">2026 Floor Medians</span>
+      </div>
+
+      <div className="calc-inputs">
         <div>
-          <label style={labelStyle} htmlFor="leak-leads">Monthly Inbound Leads</label>
-          <input id="leak-leads" type="number" min="0" value={leads} onChange={(e) => setLeads(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="leak-leads">
+            Monthly Inbound Leads
+          </label>
+          <input
+            id="leak-leads"
+            type="number"
+            min="0"
+            value={leads}
+            onChange={(e) => setLeads(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="leak-called">% of Leads Called (2026 avg: 59%)</label>
-          <input id="leak-called" type="number" min="0" max="100" value={calledPct} onChange={(e) => setCalledPct(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="leak-called">
+            % of Leads Called (Avg: 59%)
+          </label>
+          <input
+            id="leak-called"
+            type="number"
+            min="0"
+            max="100"
+            value={calledPct}
+            onChange={(e) => setCalledPct(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="leak-book">Contact-to-Booked Rate (%)</label>
-          <input id="leak-book" type="number" min="0" max="100" value={bookPct} onChange={(e) => setBookPct(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="leak-book">
+            Contact-to-Booked Rate (%)
+          </label>
+          <input
+            id="leak-book"
+            type="number"
+            min="0"
+            max="100"
+            value={bookPct}
+            onChange={(e) => setBookPct(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="leak-show">Show Rate (%, 2026 median: 54%)</label>
-          <input id="leak-show" type="number" min="0" max="100" value={showPct} onChange={(e) => setShowPct(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="leak-show">
+            Show Rate % (Median: 54%)
+          </label>
+          <input
+            id="leak-show"
+            type="number"
+            min="0"
+            max="100"
+            value={showPct}
+            onChange={(e) => setShowPct(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="leak-close">True Close Rate (%, 2026 median: 23%)</label>
-          <input id="leak-close" type="number" min="0" max="100" value={closePct} onChange={(e) => setClosePct(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="leak-close">
+            True Close Rate % (Median: 23%)
+          </label>
+          <input
+            id="leak-close"
+            type="number"
+            min="0"
+            max="100"
+            value={closePct}
+            onChange={(e) => setClosePct(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="leak-cash">Avg Cash Collected / Deal ($)</label>
-          <input id="leak-cash" type="number" min="0" step="250" value={dealCash} onChange={(e) => setDealCash(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="leak-cash">
+            Avg Cash Collected / Deal ($)
+          </label>
+          <input
+            id="leak-cash"
+            type="number"
+            min="0"
+            step="250"
+            value={dealCash}
+            onChange={(e) => setDealCash(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="leak-reps">Active Sales Closers</label>
-          <input id="leak-reps" type="number" min="1" value={closers} onChange={(e) => setClosers(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="leak-reps">
+            Active Sales Closers
+          </label>
+          <input
+            id="leak-reps"
+            type="number"
+            min="1"
+            value={closers}
+            onChange={(e) => setClosers(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
         <div>
-          <label style={labelStyle} htmlFor="leak-eod">Daily Manual EOD Mins / Rep</label>
-          <input id="leak-eod" type="number" min="0" value={eodMins} onChange={(e) => setEodMins(e.target.value)} style={inputStyle} />
+          <label className="calc-field__label" htmlFor="leak-eod">
+            Daily Manual EOD Mins / Rep
+          </label>
+          <input
+            id="leak-eod"
+            type="number"
+            min="0"
+            value={eodMins}
+            onChange={(e) => setEodMins(e.target.value)}
+            className="calc-field__input"
+          />
         </div>
       </div>
 
-      <div style={statGrid}>
+      <div className="calc-stats">
         <StatCard label="Current Monthly Cash" value={fmtMoney(currentCash)} sub={`${Math.round(heldCalls)} held calls / mo`} />
-        <StatCard label="Uncalled Lead Leak" value={fmtMoney(uncalledLeadLeak)} sub="Closing contact gap to 85%" />
-        <StatCard label="No-Show Revenue Leak" value={fmtMoney(noShowLeak)} sub="Lifting show rate to 67% (P75)" />
+        <StatCard label="Uncalled Lead Leak" value={fmtMoney(uncalledLeadLeak)} sub="Closing contact gap to 85%" tone="loss" />
+        <StatCard label="No-Show Revenue Leak" value={fmtMoney(noShowLeak)} sub="Lifting show rate to 67% (P75)" tone="loss" />
         <StatCard
           label="Total Recoverable Cash"
           value={`${fmtMoney(totalRecoverable)}/mo`}
           sub={`${fmtMoney(totalRecoverable * 12)}/yr before buying 1 more lead`}
           highlight
+          tone="money"
         />
         <StatCard
           label="Manual EOD Time Burned"
@@ -331,11 +491,11 @@ export function FunnelLeakCalculator() {
         />
       </div>
 
-      <div style={{ marginTop: 22, padding: "18px 20px", borderRadius: 12, background: "rgba(51,97,255,0.06)", border: "1px solid rgba(51,97,255,0.16)" }}>
-        <p style={{ margin: 0, fontSize: 14.5, color: "#111827", lineHeight: 1.6 }}>
+      <div className="calc-callout">
+        <p>
           <strong>Before buying more leads:</strong> Your floor has roughly{" "}
           <strong>{fmtMoney(totalRecoverable)}/month</strong> sitting inside leads and booked calls you already paid for.{" "}
-          <Link href="/#book" style={{ color: "#3361FF", fontWeight: 600 }}>Book a 20-minute pipeline diagnostic &rarr;</Link>
+          <Link href="/#book">Book a 20-minute pipeline diagnostic &rarr;</Link>
         </p>
       </div>
     </div>

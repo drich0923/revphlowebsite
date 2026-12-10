@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { SubpageFooter, SubpageNav, T } from "../components/ArticleLayout";
+import { SubpageFooter, SubpageNav } from "../components/ArticleLayout";
+import { Icon } from "../components/Icons";
 import { breadcrumbSchema, pageMeta } from "../seo";
 import { INTEGRATIONS_DATA } from "./integrations-data";
 
@@ -17,71 +18,55 @@ export default function IntegrationsHub() {
   ]);
 
   return (
-    <div style={{ background: T.bg, minHeight: "100vh", fontFamily: "var(--font-dm-sans), sans-serif" }}>
+    <div className="site subpage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
-      <style>{`
-        @media (max-width: 768px) {
-          .sub-nav-links a:not(:last-child) { display: none !important; }
-          .sub-nav-links { gap: 0 !important; }
-        }
-      `}</style>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SubpageNav />
 
-      <main style={{ maxWidth: 960, margin: "0 auto", padding: "64px 24px 96px" }}>
-        <p style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: 2.5, color: T.blue, fontWeight: 700, marginBottom: 14 }}>
-          Integrations
-        </p>
-        <h1 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: "clamp(34px, 5vw, 48px)", lineHeight: 1.12, letterSpacing: -0.8, color: T.dark, marginBottom: 16 }}>
-          Plugs Into Your Existing High-Ticket Stack
-        </h1>
-        <p style={{ fontSize: 18, color: T.text2, lineHeight: 1.65, maxWidth: 680, marginBottom: 44 }}>
-          You don&rsquo;t need GoHighLevel, Fathom, and Stripe to run RevPhlo. Connect your CRM (GoHighLevel, HubSpot, or Close), your call recorder (Fathom, Zoom, Google Meet, or HubSpot), and your payment processors (Stripe, Whop, Fanbasis, ThriveCart, or Zapier) into one verified post-booking view.
-        </p>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20, marginBottom: 56 }}>
-          {INTEGRATIONS_DATA.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/integrations/${item.slug}`}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                background: T.white,
-                border: `1px solid ${T.border}`,
-                borderRadius: 16,
-                padding: "28px 28px",
-                textDecoration: "none",
-                boxShadow: "0 1px 3px rgba(0,0,0,0.03)",
-              }}
-            >
-              <div>
-                <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.4, color: T.blue, background: T.blueBg, padding: "4px 10px", borderRadius: 99, marginBottom: 14 }}>
-                  {item.category}
-                </span>
-                <h2 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 23, color: T.dark, lineHeight: 1.25, marginBottom: 10 }}>
-                  {item.name} + RevPhlo
-                </h2>
-                <p style={{ fontSize: 14.5, color: T.text2, lineHeight: 1.65 }}>{item.description}</p>
-              </div>
-              <span style={{ display: "inline-block", marginTop: 18, fontSize: 14, fontWeight: 600, color: T.blue }}>
-                View integration details &rarr;
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        <section style={{ background: T.white, border: `1px solid ${T.border}`, borderRadius: 16, padding: "32px 32px", marginBottom: 40 }}>
-          <h2 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif", fontSize: 24, color: T.dark, marginBottom: 12 }}>
-            Using a Custom Dialer, Calendar, or Processor?
-          </h2>
-          <p style={{ fontSize: 15, color: T.text2, lineHeight: 1.7 }}>
-            Alongside native integrations for CRMs, call recorders, and checkout tools, RevPhlo supports{" "}
-            <Link href="/integrations/zapier" style={{ color: T.blue, textDecoration: "underline" }}>Zapier &amp; webhooks</Link>, Aloware call ingestion, and custom payment workflows. Confirm your exact stack during a{" "}
-            <Link href="/#book" style={{ color: T.blue, textDecoration: "underline" }}>20-minute walkthrough</Link> or explore the{" "}
-            <Link href="/demo" style={{ color: T.blue, textDecoration: "underline" }}>interactive demo</Link>.
+      <main id="main" className="subpage__main">
+        <div className="subpage__hub">
+          <div className="protocol">
+            <span className="protocol__index">01</span>
+            <span className="protocol__eyebrow">Integrations</span>
+            <span className="protocol__tick" aria-hidden="true" />
+          </div>
+          <h1 className="subpage__hero-title">Plugs Into Your Existing High-Ticket Stack</h1>
+          <p className="subpage__hero-sub">
+            Connect your CRM, call recorder, and payment processors into one verified post-booking intelligence view &mdash; without migrating pipelines or changing how reps work.
           </p>
-        </section>
+
+          <div className="hub-grid">
+            {INTEGRATIONS_DATA.map((item) => (
+              <Link key={item.slug} href={`/integrations/${item.slug}`} className="hub-card">
+                <div>
+                  <span className="hub-card__tag">{item.category}</span>
+                  <h2 className="hub-card__title">{item.name} + RevPhlo</h2>
+                  <p className="hub-card__desc">{item.description}</p>
+                </div>
+                <span className="hub-card__cta">View integration details &rarr;</span>
+              </Link>
+            ))}
+          </div>
+
+          <section className="subpage-cta">
+            <h2 className="subpage-cta__title">Using a Custom Dialer, Calendar, or Processor?</h2>
+            <p className="subpage-cta__desc">
+              Alongside native integrations for CRMs, call recorders, and checkout tools, RevPhlo supports{" "}
+              <Link href="/integrations/zapier">Zapier &amp; webhooks</Link>, Aloware call ingestion, and custom payment workflows.
+            </p>
+            <div className="subpage-cta__actions">
+              <Link href="/demo" className="btn btn--primary">
+                Try Interactive Demo
+                <Icon name="arrow-right" size={16} className="btn__arrow" />
+              </Link>
+              <Link href="/#book" className="btn btn--ghost">
+                Book a 20-Min Walkthrough
+              </Link>
+            </div>
+          </section>
+        </div>
       </main>
 
       <SubpageFooter />
