@@ -8,8 +8,9 @@ function status(country, path, method = "GET") {
   return middleware(request).status;
 }
 
-test("South African buyers can load agency checkout and its dependencies", () => {
+test("South African visitors can access the entire website", () => {
   for (const path of [
+    "/", "/demo", "/blog", "/checkout", "/api/health",
     "/agency-checkout?ref=partner", "/terms-of-service", "/privacy-policy",
     "/_next/static/chunks/app/agency-checkout/page.js", "/_next/static/css/site.css",
     "/_next/image?url=%2Flogo.png&w=384&q=75", "/logo.png", "/favicon.ico",
@@ -18,18 +19,12 @@ test("South African buyers can load agency checkout and its dependencies", () =>
   }
   assert.equal(status("ZA", "/agency-checkout", "HEAD"), 200);
   assert.equal(status("ZA", "/api/firstpromoter/signup", "POST"), 200);
+  assert.equal(status("ZA", "/api/demo-lead", "POST"), 200);
 });
 
-test("the South Africa exception keeps unrelated pages and actions blocked", () => {
-  for (const path of ["/", "/checkout", "/agency-checkout/other", "/demo", "/_next/image?url=%2Fother.png"]) {
-    assert.equal(status("ZA", path), 403, path);
-  }
-  assert.equal(status("ZA", "/agency-checkout", "POST"), 403);
-  assert.equal(status("ZA", "/api/demo-lead", "POST"), 403);
-});
-
-test("the exception does not change access for other countries", () => {
+test("access rules for other countries stay in effect", () => {
   for (const country of ["NG", "IN", "PK"]) {
+    assert.equal(status(country, "/"), 403);
     assert.equal(status(country, "/agency-checkout"), 403);
     assert.equal(status(country, "/api/firstpromoter/signup", "POST"), 403);
   }
