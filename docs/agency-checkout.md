@@ -2,6 +2,8 @@
 
 Use `/agency-checkout` to buy RevPhlo for a new agency. Use `/checkout` for a standard company account.
 
+If you are in South Africa, open [agency checkout](https://www.revphlo.com/agency-checkout) directly. You can read the terms and privacy policy from that page. The homepage and standard checkout remain blocked in South Africa.
+
 ## Price
 
 - $2,000 USD due today for setup and the first 30 days.
