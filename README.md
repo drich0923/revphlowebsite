@@ -54,15 +54,11 @@ These instructions describe the source change. A website deployment and complete
 5. Verify the test lead and consent record in **Super Admin → Demo Leads**. Check the tour and booking CTA. Opening the booking page is not a confirmed meeting; no new test booking is required for the accepted team calendar. End the test session and exclude the marked test lead from launch counts.
 6. Check the corrected path on physical mobile Safari and Chrome. A narrow desktop viewport does not prove physical phone behavior. Record the deployment and the checks that passed before calling the website flow live.
 
-## Self-serve checkout
+## Checkout and onboarding
 
-**See it in action** in the homepage navigation and hero opens `/demo`. Existing **Talk to us** actions keep their booking routes. Public marketing actions do not link to `/checkout`. The checkout page remains available as a direct, buyer-only URL for prospects who are ready to purchase. At checkout, the customer accepts the billing terms and pays through Stripe's secure Payment Element on the same page when the app supports it. The website validates the new owner email with Stripe when the customer leaves the email field. After payment, the customer opens the Revphlo app at `/checkout/success`, creates and verifies a login with the checkout email, and enters the company name, owner name, company time zone, and optional first team members. The app creates the company after it verifies payment and receives those details. It then sends secure account setup and team invitation links. Passwords are not sent by email.
-
-Company setup follows payment. Each required step explains the question, action, purpose, and person who needs to complete it. The owner can share setup tasks with teammates. The full dashboard opens after the required setup checks pass. A real sale, booking, call, or payment from the customer's business is not required to unlock it. These live events are tracked afterward.
+**See it in action** in the homepage navigation and hero opens `/demo`. Existing **Talk to us** actions keep their booking routes. Public marketing actions do not link to `/checkout`. The checkout page remains available as a direct, buyer-only URL for prospects who are ready to purchase. At checkout, the customer accepts the billing terms and pays through Stripe's secure Payment Element on the same page when the app supports it. The website validates the payment email with Stripe when the customer leaves the email field. After payment, Stripe returns the customer to the app. When the app confirms payment, it shows the [onboarding calendar](https://link.automatedrev.com/widget/bookings/revphlo-onboarding-call). The customer books a call. Checkout ends there. The Revphlo team creates the account and sends the invitation separately.
 
 The price is $2,000 USD now, including setup and the first 30 days, then $397 USD each month. A six-month minimum term applies. The subscription continues monthly after the minimum term.
-
-This checkout is for new customers. It has no existing-account sign-in option. The customer enters the email for their new account, selects `Get Started` to pay, then creates and verifies that account in the app. The app's signup page must also hide the sign-in option when opened from checkout.
 
 ### Configuration
 
@@ -76,11 +72,11 @@ The website calls only the app's public `GET` and `POST /api/checkout/start` rou
 
 The custom start request contains only `{ termsAccepted: true, uiMode: "custom" }`. The app checks the plan, stores the accepted terms, and returns a short-lived Checkout client secret. Company details are not sent in this request. Keep that secret in memory. Do not log it or add it to a URL, browser storage, or analytics event.
 
-If Stripe already has an email on the new checkout session, the website displays it as read-only and does not send an email override during payment confirmation. This supports the fixed recipient in the test app. Otherwise, the customer enters their new-account email on the website.
+If Stripe already has an email on the new checkout session, the website displays it as read-only and does not send an email override during payment confirmation. This supports the fixed recipient in the test app. Otherwise, the customer enters their payment email on the website.
 
-The page loads `https://js.stripe.com/clover/stripe.js`. This matches the app's current Stripe SDK API release. It mounts Stripe's Payment Element directly in the page, without an outer iframe. The Revphlo page owns the `Get Started` button. For a new session without an email, it calls Stripe's `actions.updateEmail` when the customer leaves the email field and displays any validation error. Email updates run in order so an old request cannot replace the latest email. Payment stays disabled while the current email is unverified or Stripe reports `canConfirm: false`. The website checks the current email again before `actions.confirm()`. A fixed email from the app is already validated and is not overridden. See [Stripe's email and confirmation guide](https://docs.stripe.com/payments/accept-a-payment?payment-ui=elements).
+The page loads `https://js.stripe.com/clover/stripe.js`. This matches the app's current Stripe SDK API release. It mounts Stripe's Payment Element directly in the page, without an outer iframe. The Revphlo page owns the `Pay $2,000` button. For a new session without an email, it calls Stripe's `actions.updateEmail` when the customer leaves the email field and displays any validation error. Email updates run in order so an old request cannot replace the latest email. Payment stays disabled while the current email is unverified or Stripe reports `canConfirm: false`. The website checks the current email again before `actions.confirm()`. A fixed email from the app is already validated and is not overridden. See [Stripe's email and confirmation guide](https://docs.stripe.com/payments/accept-a-payment?payment-ui=elements).
 
-After payment, Stripe returns the buyer to the configured app origin at `/checkout/success`. The payment webhook also runs if the buyer closes the browser. The company details step still has to be completed before a company and invitations are created. The owner's verified primary login email must match the Stripe checkout email before the company details can be saved.
+After payment, Stripe returns the buyer to the configured app origin at `/checkout/success`. The payment webhook also runs if the buyer closes the browser. The app records the payment and subscription. The webhook cannot create accounts or invite users. The calendar gets no checkout session ID or email from the app.
 
 This repository does not set a Content Security Policy. If a Vercel project policy is added, permit the Stripe script, frame, and connection domains listed in [Stripe's security guide](https://docs.stripe.com/security/guide), plus the exact app origin for API requests. Keep the app's existing frame protection.
 
@@ -88,22 +84,22 @@ This repository does not set a Content Security Policy. If a Vercel project poli
 
 This feature needs releases in both the app and this website. The website Vercel project is `dylan-richs-projects/revphlowebsite`, as recorded by the repository's Vercel commit status. A local build does not change that deployment.
 
-1. Configure and test the app in Stripe test mode. Apply its additive database migration through the normal release process.
+1. Configure and test the app in Stripe test mode. The calendar change requires no new migration.
 2. Configure the test website's app URL and allow its exact origin in the app. Rebuild the website.
-3. Open the homepage on desktop and mobile. Confirm that **See it in action** opens `/demo`, **Talk to us** keeps its booking route, and neither links to `/checkout`. Then open `/checkout` directly and confirm that it has payment terms, a new-account email field, and the `Get Started` payment button. Confirm that it has no sign-in option or company, owner name, time zone, or team fields.
-4. Check a legacy app response without `supportedUiModes`, hosted-only support, unavailable checkout, network failure, and blocked Stripe script states. The legacy and hosted-only states must offer hosted checkout without sending a custom session request. Before the payment form opens, a manual retry must keep the accepted terms. It must not send simultaneous requests. Once a session is received, payment-form retries must reuse it. Enter and change the email, check invalid-email recovery, and confirm that Stripe validation and payment details enable `Get Started`.
-5. Complete a Stripe test payment. Confirm $2,000 due now and $397 per month after 30 days. Confirm that payment opens the app's company details step and that payment alone does not create a company or send team invitations.
-6. Create and verify a login with the checkout email, submit company details, and confirm that one company is created. Check required fields, duplicate team emails, roles, and time zone in this app step. Refresh the return page and resend the webhook to check for duplicate companies. Test a wrong email too.
-7. Confirm that secure owner and team invitation links arrive. Open the company's Setup Wizard. Check integrations, calendars, billing recovery, and cancellation at the minimum term through the app guide.
+3. Open the homepage on desktop and mobile. Confirm that **See it in action** opens `/demo`, **Talk to us** keeps its booking route, and neither links to `/checkout`. Then open `/checkout` directly and confirm that it has payment terms, a payment email field, and the `Pay $2,000` payment button. Confirm that it has no sign-in option or company, owner name, time zone, or team fields.
+4. Check a legacy app response without `supportedUiModes`, hosted-only support, unavailable checkout, network failure, and blocked Stripe script states. The legacy and hosted-only states must offer hosted checkout without sending a custom session request. Before the payment form opens, a manual retry must keep the accepted terms. It must not send simultaneous requests. Once a session is received, payment-form retries must reuse it. Enter and change the email, check invalid-email recovery, and confirm that Stripe validation and payment details enable `Pay $2,000`.
+5. Complete a Stripe test payment. Confirm $2,000 due now and $397 per month after 30 days. Confirm that the calendar opens only after payment confirmation.
+6. Check the calendar and its direct link on mobile and desktop. Confirm booking ends checkout with no login, company form, or setup redirect.
+7. Refresh the page and replay the webhook. Check that the app saved the subscription and created no company, users, or invitations.
 8. Deploy the app before the public checkout page. Set matching live Stripe configuration only when the test flow is complete. Check both `revphlo.com/checkout` and its `www` destination after release.
 
-The app's `/get-started` page remains available for the Stripe-hosted checkout flow. If website checkout is unavailable, the website can link there. A customer who already paid must use the return page or their invitation instead of making another payment.
+The app's `/get-started` page remains available for the Stripe-hosted checkout flow. If website checkout is unavailable, the website can link there. A customer who already paid must use the return page or the onboarding calendar instead of making another payment.
 
 Run the checkout contract checks with `node --test app/checkout/checkout-contract.test.mjs`.
 
 ### Agency checkout
 
-`/agency-checkout` uses the same payment form and layout as `/checkout`. It creates an agency account after payment, email verification, and agency details are complete. The agency price is $2,000 USD for setup and the first 30 days, then $597 USD each month. The same six-month minimum term applies. The page is a direct purchase link and is not indexed by search engines.
+`/agency-checkout` uses the same payment form and layout as `/checkout`. The buyer books a call after payment. The team creates the agency account manually. The agency price is $2,000 USD for setup and the first 30 days, then $597 USD each month. The same six-month minimum term applies. The page is a direct purchase link and is not indexed by search engines.
 
 See the [agency checkout guide](docs/agency-checkout.md) for buyer steps, app configuration, and release checks.
 
