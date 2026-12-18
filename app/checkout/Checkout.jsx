@@ -14,7 +14,7 @@ function Lock() {
   return <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="1.8" /><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="1.8" /></svg>;
 }
 
-function StripePayment({ session, agency }) {
+function StripePayment({ session }) {
   const container = useRef(null);
   const actions = useRef(null);
   const emailInput = useRef(null);
@@ -97,7 +97,7 @@ function StripePayment({ session, agency }) {
     if (fixedEmail) return true;
     const value = emailValue.current.trim();
     if (!actions.current || !emailInput.current?.validity.valid) {
-      setEmailError("Enter a valid email address for your new account.");
+      setEmailError("Enter a valid email address.");
       return false;
     }
     const currentActions = actions.current;
@@ -164,7 +164,7 @@ function StripePayment({ session, agency }) {
   }
 
   return <form className={styles.paymentArea} onSubmit={confirmPayment}>
-    <label className={styles.emailLabel} htmlFor="checkout-email">Email for your new Revphlo {agency ? "agency " : ""}account</label>
+    <label className={styles.emailLabel} htmlFor="checkout-email">Your email address</label>
     <input ref={emailInput} id="checkout-email" className={styles.emailInput} type="email" autoComplete="email" required value={fixedEmail || email} readOnly={Boolean(fixedEmail)} disabled={loading || submitting} aria-describedby={emailError ? "checkout-email-help checkout-email-error" : "checkout-email-help"} aria-invalid={Boolean(emailError)} onBlur={() => { if (!fixedEmail) void validateEmail(); }} onChange={(event) => {
       emailValue.current = event.target.value;
       emailRequest.current += 1;
@@ -173,14 +173,14 @@ function StripePayment({ session, agency }) {
       setEmailChecking(false);
       setEmailError("");
     }} />
-    <p id="checkout-email-help" className={styles.emailHelp}>You will use this email to create and verify your new login after payment.</p>
+    <p id="checkout-email-help" className={styles.emailHelp}>Use this email when you book your call so we can match it to your payment.</p>
     {emailChecking ? <p role="status" className={styles.emailHelp}>Checking your email…</p> : null}
     {emailError ? <p id="checkout-email-error" className={styles.error} role="alert">{emailError}<br /><button type="button" className={styles.textButton} onClick={() => void validateEmail()}>Check email again</button></p> : null}
     {loading ? <p role="status" className={styles.loading}>Loading your secure payment form…</p> : null}
     <div ref={container} className={styles.stripeMount} />
     {total ? <p className={styles.paymentTotal}><span>Due today</span><strong>{total}</strong></p> : null}
     {error ? <div className={styles.error} role="alert"><p>{error}</p>{actions.current ? null : <button type="button" className={styles.textButton} onClick={() => setAttempt((value) => value + 1)}>Try payment form again</button>}</div> : null}
-    <button className={styles.submit} type="submit" disabled={loading || submitting || emailChecking || !canConfirm || (!fixedEmail && (!validatedEmail || validatedEmail !== email.trim()))}>{submitting ? "Starting…" : "Get Started"}{!submitting ? <Arrow /> : null}</button>
+    <button className={styles.submit} type="submit" disabled={loading || submitting || emailChecking || !canConfirm || (!fixedEmail && (!validatedEmail || validatedEmail !== email.trim()))}>{submitting ? "Processing payment…" : "Pay $2,000"}{!submitting ? <Arrow /> : null}</button>
   </form>;
 }
 
@@ -284,29 +284,28 @@ export default function Checkout({ appOrigin, accountType = "standard" }) {
       <div className={styles.intro}>
         <p className={styles.eyebrow}>{agency ? "REVPHLO FOR AGENCIES" : "YOUR NEXT CHAPTER STARTS HERE"}</p>
         <h1>{agency ? "Your agency." : "Your sales team."}<br /><span>One clear picture.</span></h1>
-        <p>{agency ? "Create your agency account and manage your client companies in one place." : "Pay securely, then add your company details and connect your tools."}</p>
+        <p>{agency ? "Manage your client companies in one agency account." : "Pay securely, then book your onboarding call."}</p>
         {agency ? <div className={styles.agencyPricing} aria-label="Agency pricing"><div><strong>$2,000</strong><span>Setup + first 30 days</span></div><div><strong>$597<span> / month</span></strong><span>Starts after 30 days</span></div></div> : null}
       </div>
 
       <div className={styles.grid}>
         <section className={styles.card} aria-labelledby="payment-heading">
-          <ol className={styles.steps} aria-label="Account setup progress">
+          <ol className={styles.steps} aria-label="Checkout progress">
             <li className={styles.currentStep} aria-current="step"><span>1</span>Payment</li>
-            <li><span>2</span>{agency ? "Agency" : "Company"}</li>
-            <li><span>3</span>Set up</li>
+            <li><span>2</span>Book a call</li>
           </ol>
 
           {session ? <div className={styles.paymentSection}>
-            <p className={styles.sectionLabel}>STEP 1 OF 3</p>
+            <p className={styles.sectionLabel}>STEP 1 OF 2</p>
             <h2 id="payment-heading" ref={paymentHeading} tabIndex={-1}>Complete your payment</h2>
-            <p className={styles.description}>Use the email for your new Revphlo {agency ? "agency " : ""}account. You will add your {agency ? "agency" : "company"} details after payment.</p>
-            <StripePayment session={session} agency={agency} />
-            <p className={styles.paymentNote}>After payment, you will open RevPhlo to verify your email and add your {agency ? "agency" : "company"} details.</p>
+            <p className={styles.description}>The calendar opens when Stripe confirms your payment.</p>
+            <StripePayment session={session} />
+            <p className={styles.paymentNote}>Our team will create your {agency ? "agency " : ""}account.</p>
           </div> : <form onSubmit={submit} className={styles.form}>
             <div>
-              <p className={styles.sectionLabel}>STEP 1 OF 3</p>
+              <p className={styles.sectionLabel}>STEP 1 OF 2</p>
               <h2 id="payment-heading">{agency ? "Agency checkout" : "Secure checkout"}</h2>
-              <p className={styles.description}>Complete your payment first. Your {agency ? "agency" : "company"} details come next.</p>
+              <p className={styles.description}>After payment, choose a time for your onboarding call.</p>
             </div>
 
             {availability.state === "loading" ? <p className={styles.notice} role="status">Checking checkout availability…</p> : null}
@@ -329,13 +328,16 @@ export default function Checkout({ appOrigin, accountType = "standard" }) {
             <h2 id="plan-heading">{agency ? <>Your clients.<br />One agency account.</> : <>Built for your team.<br />Ready for your tools.</>}</h2>
             <div className={styles.price}><span>$2,000</span><span>due today</span></div>
             <p className={styles.priceHint}>One-time setup + your first 30 days</p>
-            <div className={styles.billingTimeline}><div><span className={styles.timelineDot} /><div><strong>Today</strong><p>Set up your {agency ? "agency " : ""}account and get started.</p></div></div><div><span className={styles.timelineDot} /><div><strong>After 30 days</strong><p>{monthlyPrice} USD per month.</p></div></div></div>
+            <div className={styles.billingTimeline}><div><span className={styles.timelineDot} /><div><strong>Today</strong><p>Pay for setup and your first 30 days.</p></div></div><div><span className={styles.timelineDot} /><div><strong>After 30 days</strong><p>{monthlyPrice} USD per month.</p></div></div></div>
             <div className={styles.minimum}><span>Minimum term</span><strong>6 months</strong></div>
             <p className={styles.smallPrint}>The plan continues monthly after the minimum term until canceled.</p>
           </div>
           <div className={styles.nextSteps}>
             <h3>What happens after payment</h3>
-            <ol><li><span>1</span><div><strong>Create your login</strong><p>Use and verify the email from checkout.</p></div></li><li><span>2</span><div><strong>{agency ? "Create your agency account" : "Add your company details"}</strong><p>{agency ? "Name your agency and invite your first team members." : "Name your company and invite your first team members."}</p></div></li><li><span>3</span><div><strong>{agency ? "Add your client companies" : "Complete your setup"}</strong><p>{agency ? "Open your agency workspace to add clients and manage your team." : "Follow the questions and actions to connect your tools. Share setup tasks with a teammate when you need their access or knowledge. The full dashboard opens after all required setup checks pass."}</p></div></li></ol>
+            <ol>
+              <li><span>1</span><div><strong>Book your onboarding call</strong><p>Choose a time in the calendar and confirm your booking.</p></div></li>
+              <li><span>2</span><div><strong>We create your {agency ? "agency " : ""}account</strong><p>Our team will send you an invitation.</p></div></li>
+            </ol>
           </div>
         </aside>
       </div>

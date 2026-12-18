@@ -4,7 +4,7 @@ import { pageMeta } from "../seo";
 
 export const metadata = pageMeta({
   title: "Start with RevPhlo",
-  description: "Pay securely for RevPhlo, then add your company details, invite your team, and connect your sales tools.",
+  description: "Pay securely for RevPhlo and book your onboarding call. Our team will create your account.",
   path: "/checkout",
   noindex: true,
 });

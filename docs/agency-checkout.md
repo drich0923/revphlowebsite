@@ -8,17 +8,16 @@ Use `/agency-checkout` to buy RevPhlo for a new agency. Use `/checkout` for a st
 - $597 USD per month after 30 days.
 - A six-month minimum term. The plan continues monthly after that until canceled.
 
-## Create your agency account
+## Pay and book your call
 
 1. Open `/agency-checkout`. Check the agency plan and accept the payment terms.
-2. Select **Continue to payment**. Enter the email for your new account and your payment details.
-3. Select **Get Started** to pay through Stripe.
-4. In RevPhlo, create and verify your login with the email from checkout.
-5. Enter your agency name, owner name, and time zone. Add your first team members if needed.
-6. Submit the details. RevPhlo checks the payment and creates your agency account. You do not need to select or change the account type.
-7. Open your agency workspace to add client companies and manage your team.
+2. Select **Continue to payment**. Enter your email and payment details.
+3. Select **Pay $2,000** to pay through Stripe.
+4. When the calendar opens, choose a time and confirm your booking. Use the email from checkout.
 
-If you already paid, use the payment return page or your account setup email. Do not pay again. If agency checkout is unavailable, select **Check again** or **Contact support**.
+That is the last step. The RevPhlo team will create your agency account and send you an invitation.
+
+If you already paid and closed the page, [book your onboarding call](https://link.automatedrev.com/widget/bookings/revphlo-onboarding-call). Do not pay again. If agency checkout is unavailable, select **Check again** or **Contact support**.
 
 ## App configuration and release
 
@@ -37,7 +36,7 @@ Before a live release:
 2. Open both checkout pages on desktop and mobile. Check $397 monthly for standard accounts and $597 monthly for agencies.
 3. Test missing agency configuration and a response with the standard plan. Agency payment must stay unavailable and must not offer a standard signup link.
 4. Complete an agency payment in Stripe test mode. Verify $2,000 now and the first $597 renewal after 30 days.
-5. Complete email verification and agency details. Verify one company with `accountType: "agency"` and an admin owner. Repeat completion and webhook delivery to check for duplicates.
-6. Complete a standard test purchase. Verify it still creates a standard account.
+5. Confirm the app records the agency plan and opens the onboarding calendar. Refresh the page and replay the webhook. Verify that checkout creates no company, users, or invitations.
+6. Verify the same booking flow for a standard purchase.
 
 This change uses the existing tax settings. It does not enable Stripe Tax or add tax registrations. If tax collection is required, complete the Stripe Tax setup before release.
